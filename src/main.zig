@@ -1,5 +1,5 @@
-//! Pipeline de conteúdo do Postilla: `fetch`, `dict`, `stories`, `pack`.
-//! Lê de `data/`, escreve em `out/`. Contrato dos bancos em CONTRACT.md.
+//! Postilla content pipeline: `fetch`, `dict`, `stories`, `pack`.
+//! Reads from `data/`, writes to `out/`. Database contract in CONTRACT.md.
 const std = @import("std");
 const Io = std.Io;
 const c = @import("c");
@@ -13,7 +13,7 @@ pub fn main(init: std.process.Init) !void {
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     const cmd = if (args.len > 1) std.meta.stringToEnum(Command, args[1]) else null;
     switch (cmd orelse {
-        std.debug.print("uso: postilla-content <fetch|dict|stories|pack [dict|stories]>\n", .{});
+        std.debug.print("usage: postilla-content <fetch|dict|stories|pack [dict|stories]>\n", .{});
         std.process.exit(2);
     }) {
         .fetch => try fetch(init.io, init.gpa),
@@ -27,8 +27,8 @@ pub fn main(init: std.process.Init) !void {
 
 pub const Source = struct { file: []const u8, url: []const u8 };
 
-/// Fontes baixadas por `fetch`. Os dois arquivos do it.wiktionary são do mesmo dump.
-/// O JSONL do kaikki it não tem URL por data: o `fetch` pula arquivo que já existe.
+/// Sources downloaded by `fetch`. Both it.wiktionary files come from the same dump.
+/// The kaikki it JSONL has no dated URL: `fetch` skips files that already exist.
 pub const sources = [_]Source{
     .{ .file = "kaikki-it.jsonl.gz", .url = "https://kaikki.org/itwiktionary/Italiano/kaikki.org-dictionary-Italiano.jsonl.gz" },
     .{ .file = "itwiktionary-pages-articles.xml.bz2", .url = "https://dumps.wikimedia.org/itwiktionary/20261001/itwiktionary-20261001-pages-articles.xml.bz2" },
@@ -46,7 +46,7 @@ fn fetch(io: Io, gpa: std.mem.Allocator) !void {
         var path_buf: [256]u8 = undefined;
         const path = try std.fmt.bufPrint(&path_buf, "data/{s}", .{s.file});
         if (cwd.access(io, path, .{})) |_| {
-            std.debug.print("{s}: já existe\n", .{path});
+            std.debug.print("{s}: already exists\n", .{path});
             continue;
         } else |_| {}
         std.debug.print("{s} ← {s}\n", .{ path, s.url });
@@ -68,8 +68,8 @@ fn fetch(io: Io, gpa: std.mem.Allocator) !void {
 
 // ---------------------------------------------------------------- pack
 
-/// gzip -9 de cada `.db` de `out/` e um `out/SHA256SUMS` com o `.db` e o `.gz`.
-/// Os pacotes saem com a versão no nome (`dict-1.0.0.db.gz`), como o lock do app espera.
+/// gzip -9 of each `.db` in `out/`, plus an `out/SHA256SUMS` with the `.db` and the `.gz`.
+/// Packages carry the version in the name (`dict-1.0.0.db.gz`), as the app's lock expects.
 /// With `only`, packs just that package (a `dict-v…` tag's Release carries only `dict`).
 fn pack(io: Io, gpa: std.mem.Allocator, only: ?[]const u8) !void {
     _ = gpa;
@@ -117,9 +117,9 @@ fn pack(io: Io, gpa: std.mem.Allocator, only: ?[]const u8) !void {
     std.debug.print("{s}", .{sums[0..sums_len]});
 }
 
-// ---------------------------------------------------------------- compartilhado
+// ---------------------------------------------------------------- shared
 
-/// SQLite com o mínimo: exec, statements preparados e erro no stderr.
+/// Bare-minimum SQLite: exec, prepared statements, errors to stderr.
 pub const Db = struct {
     h: *c.sqlite3,
 
@@ -139,7 +139,7 @@ pub const Db = struct {
     pub fn exec(db: Db, sql: [:0]const u8) !void {
         var err: [*c]u8 = null;
         if (c.sqlite3_exec(db.h, sql.ptr, null, null, &err) != c.SQLITE_OK) {
-            std.debug.print("sqlite: {s}\n  em: {s}\n", .{ err, sql });
+            std.debug.print("sqlite: {s}\n  in: {s}\n", .{ err, sql });
             c.sqlite3_free(err);
             return error.Sqlite;
         }
@@ -148,14 +148,14 @@ pub const Db = struct {
     pub fn prepare(db: Db, sql: [:0]const u8) !Stmt {
         var s: ?*c.sqlite3_stmt = null;
         if (c.sqlite3_prepare_v2(db.h, sql.ptr, @intCast(sql.len), &s, null) != c.SQLITE_OK) {
-            std.debug.print("sqlite: {s}\n  em: {s}\n", .{ c.sqlite3_errmsg(db.h), sql });
+            std.debug.print("sqlite: {s}\n  in: {s}\n", .{ c.sqlite3_errmsg(db.h), sql });
             return error.Sqlite;
         }
         return .{ .s = s.?, .db = db.h };
     }
 };
 
-/// Os `bind` não copiam (SQLITE_STATIC): o valor precisa viver até o `step`/`run`.
+/// `bind` does not copy (SQLITE_STATIC): the value must live until `step`/`run`.
 pub const Stmt = struct {
     s: *c.sqlite3_stmt,
     db: *c.sqlite3,
@@ -169,7 +169,7 @@ pub const Stmt = struct {
     pub fn blob(st: Stmt, i: c_int, v: []const u8) void {
         _ = c.sqlite3_bind_blob(st.s, i, v.ptr, @intCast(v.len), null);
     }
-    /// true enquanto houver linha; false no fim.
+    /// true while there is a row; false at the end.
     pub fn step(st: Stmt) !bool {
         return switch (c.sqlite3_step(st.s)) {
             c.SQLITE_ROW => true,
@@ -180,7 +180,7 @@ pub const Stmt = struct {
             },
         };
     }
-    /// Roda uma escrita e deixa o statement pronto para a próxima.
+    /// Runs a write and leaves the statement ready for the next one.
     pub fn run(st: Stmt) !void {
         _ = try st.step();
         _ = c.sqlite3_reset(st.s);
@@ -205,7 +205,7 @@ pub const Stmt = struct {
     }
 };
 
-/// Lê um `.jsonl.gz` linha a linha. A linha devolvida vale até a próxima chamada.
+/// Reads a `.jsonl.gz` line by line. The returned line is valid until the next call.
 pub const GzLines = struct {
     file: Io.File,
     fr: Io.File.Reader,
@@ -214,7 +214,7 @@ pub const GzLines = struct {
     fbuf: [1 << 16]u8,
     dbuf: [std.compress.flate.max_window_len]u8,
 
-    /// `self` precisa ter endereço fixo (os readers apontam para os buffers).
+    /// `self` needs a fixed address (the readers point into the buffers).
     pub fn open(self: *GzLines, io: Io, gpa: std.mem.Allocator, path: []const u8) !void {
         self.file = try Io.Dir.cwd().openFile(io, path, .{});
         self.fr = self.file.reader(io, &self.fbuf);
@@ -238,7 +238,7 @@ pub const GzLines = struct {
     }
 };
 
-/// sha256 de um arquivo, em hexa.
+/// sha256 of a file, in hex.
 pub fn sha256File(io: Io, path: []const u8) ![64]u8 {
     const file = try Io.Dir.cwd().openFile(io, path, .{});
     defer file.close(io);
@@ -258,8 +258,8 @@ pub fn sha256File(io: Io, path: []const u8) ![64]u8 {
     return out;
 }
 
-/// Minúscula e sem acento (ARQ-63): "Città" → "citta". Só o latim que o italiano usa;
-/// o resto passa igual. Escreve em `out` e devolve a fatia escrita.
+/// Lowercase, accents stripped (ARQ-63): "Città" → "citta". Only the Latin letters Italian uses;
+/// everything else passes through. Writes to `out` and returns the written slice.
 pub fn normalize(out: []u8, s: []const u8) []const u8 {
     var n: usize = 0;
     var it = std.unicode.Utf8View.initUnchecked(s).iterator();

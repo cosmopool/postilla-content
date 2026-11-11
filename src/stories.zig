@@ -1,5 +1,5 @@
-//! Pacote `stories`: lê `stories/*.txt` e `stories/genres.txt` e grava `out/stories.db`.
-//! Formato-fonte e esquema em CONTRACT.md. Uma história com erro de formato falha o build.
+//! `stories` package: reads `stories/*.txt` and `stories/genres.txt`, writes `out/stories.db`.
+//! Source format and schema in CONTRACT.md. A story with a format error fails the build.
 const std = @import("std");
 const Io = std.Io;
 const Allocator = std.mem.Allocator;
@@ -11,7 +11,7 @@ const out_path = "out/stories.db";
 
 const Str = []const u8;
 
-/// Palavras por minuto, por nível (A1…B2). A duração é arredondada para cima.
+/// Words per minute, by level (A1…B2). Duration is rounded up.
 const words_per_minute = [_]u32{ 60, 80, 100, 120 };
 
 pub fn build(io: Io, gpa: Allocator) !void {
@@ -51,14 +51,14 @@ pub fn build(io: Io, gpa: Allocator) !void {
     const db = try Db.open(out_path);
     defer db.close();
     try write(arena, db, genres, list.items);
-    std.debug.print("  {d} histórias\n", .{list.items.len});
+    std.debug.print("  {d} stories\n", .{list.items.len});
 }
 
 fn lessStr(_: void, a: Str, b: Str) bool {
     return std.mem.lessThan(u8, a, b);
 }
 
-// ---------------------------------------------------------------- formato-fonte
+// ---------------------------------------------------------------- source format
 
 const Genre = struct { id: Str, pt: Str, it: Str };
 
@@ -100,8 +100,8 @@ fn parseGenres(arena: Allocator, text: Str) ![]const Genre {
     return out.items;
 }
 
-/// Cabeçalho `chave: valor` até a primeira linha vazia; depois, parágrafos separados por linha
-/// vazia, cada um com as frases em italiano, uma linha `--` e as frases em português, uma por linha.
+/// `key: value` header up to the first blank line; then paragraphs separated by blank lines,
+/// each with the Italian sentences, a `--` line and the Portuguese sentences, one per line.
 fn parseStory(arena: Allocator, text: Str, genres: []const Genre, err: *ParseError) !Story {
     var s: Story = .{ .id = "", .title = "", .subtitle = "", .level = 0, .genre = "", .words = 0, .minutes = 0, .paragraphs = &.{} };
     var paragraphs: std.ArrayList(Paragraph) = .empty;
@@ -123,26 +123,26 @@ fn parseStory(arena: Allocator, text: Str, genres: []const Genre, err: *ParseErr
                 state = .it;
                 continue;
             }
-            const colon = std.mem.indexOfScalar(u8, l, ':') orelse return fail(err, "cabeçalho sem ':'");
+            const colon = std.mem.indexOfScalar(u8, l, ':') orelse return fail(err, "header line without ':'");
             const key = std.mem.trim(u8, l[0..colon], " ");
             const val = std.mem.trim(u8, l[colon + 1 ..], " ");
             if (std.mem.eql(u8, key, "uuid")) s.id = val //
             else if (std.mem.eql(u8, key, "title")) s.title = val //
             else if (std.mem.eql(u8, key, "subtitle")) s.subtitle = val //
-            else if (std.mem.eql(u8, key, "level")) s.level = levelOf(val) orelse return fail(err, "nível deve ser A1, A2, B1 ou B2") //
+            else if (std.mem.eql(u8, key, "level")) s.level = levelOf(val) orelse return fail(err, "level must be A1, A2, B1 or B2") //
             else if (std.mem.eql(u8, key, "genre")) s.genre = val //
             else if (std.mem.eql(u8, key, "work")) s.work = val //
-            else if (std.mem.eql(u8, key, "part")) s.part = std.fmt.parseInt(u32, val, 10) catch return fail(err, "part deve ser um número") //
-            else return fail(err, "chave desconhecida no cabeçalho");
+            else if (std.mem.eql(u8, key, "part")) s.part = std.fmt.parseInt(u32, val, 10) catch return fail(err, "part must be a number") //
+            else return fail(err, "unknown header key");
             if (raw == null) break;
             continue;
         }
         if (l.len == 0) {
-            // Fim do parágrafo (ou linhas vazias a mais).
+            // End of paragraph (or extra blank lines).
             if (it_lines.items.len > 0 or pt_lines.items.len > 0) {
                 err.line = para_line;
-                if (state != .pt) return fail(err, "parágrafo sem a linha '--' e o português");
-                if (it_lines.items.len != pt_lines.items.len) return fail(err, "parágrafo com número diferente de frases em italiano e em português");
+                if (state != .pt) return fail(err, "paragraph without the '--' line and the Portuguese");
+                if (it_lines.items.len != pt_lines.items.len) return fail(err, "paragraph with different numbers of Italian and Portuguese sentences");
                 try paragraphs.append(arena, try makeParagraph(arena, it_lines.items, pt_lines.items));
                 it_lines = .empty;
                 pt_lines = .empty;
@@ -153,7 +153,7 @@ fn parseStory(arena: Allocator, text: Str, genres: []const Genre, err: *ParseErr
         }
         if (it_lines.items.len == 0 and state == .it) para_line = n;
         if (std.mem.eql(u8, l, "--")) {
-            if (state != .it or it_lines.items.len == 0) return fail(err, "'--' fora do lugar");
+            if (state != .it or it_lines.items.len == 0) return fail(err, "'--' out of place");
             state = .pt;
             continue;
         }
@@ -166,15 +166,15 @@ fn parseStory(arena: Allocator, text: Str, genres: []const Genre, err: *ParseErr
     }
 
     err.line = 1;
-    if (!isUuid(s.id)) return fail(err, "uuid ausente ou inválido");
-    if (s.title.len == 0) return fail(err, "title ausente");
-    if (s.subtitle.len == 0) return fail(err, "subtitle ausente");
-    if (s.level == 0) return fail(err, "level ausente");
+    if (!isUuid(s.id)) return fail(err, "uuid missing or invalid");
+    if (s.title.len == 0) return fail(err, "title missing");
+    if (s.subtitle.len == 0) return fail(err, "subtitle missing");
+    if (s.level == 0) return fail(err, "level missing");
     for (genres) |g| {
         if (std.mem.eql(u8, g.id, s.genre)) break;
-    } else return fail(err, "genre ausente ou fora de genres.txt");
-    if ((s.work.len == 0) != (s.part == 0)) return fail(err, "work e part vêm juntos");
-    if (paragraphs.items.len == 0) return fail(err, "história sem parágrafos");
+    } else return fail(err, "genre missing or not in genres.txt");
+    if ((s.work.len == 0) != (s.part == 0)) return fail(err, "work and part go together");
+    if (paragraphs.items.len == 0) return fail(err, "story without paragraphs");
 
     s.paragraphs = paragraphs.items;
     for (s.paragraphs) |p| s.words += p.words;
@@ -203,9 +203,9 @@ fn isUuid(s: Str) bool {
     return true;
 }
 
-// ---------------------------------------------------------------- texto, palavras e spans
+// ---------------------------------------------------------------- text, words and spans
 
-/// Início e fim (exclusivo) em unidades UTF-16, que é como o Dart indexa uma String.
+/// Start and end (exclusive) in UTF-16 units, which is how Dart indexes a String.
 const Span = struct { start: u16, end: u16 };
 
 fn makeParagraph(arena: Allocator, it_lines: []const Str, pt_lines: []const Str) !Paragraph {
@@ -222,7 +222,7 @@ fn makeParagraph(arena: Allocator, it_lines: []const Str, pt_lines: []const Str)
     };
 }
 
-/// Junta as frases com um espaço e devolve o span de cada uma.
+/// Joins the sentences with a space and returns each one's span.
 fn joinSentences(arena: Allocator, lines: []const Str) !struct { text: Str, spans: []const Span } {
     var text: std.ArrayList(u8) = .empty;
     var spans: std.ArrayList(Span) = .empty;
@@ -248,14 +248,14 @@ fn toU16(n: usize) !u16 {
     return std.math.cast(u16, n) orelse error.ParagraphTooLong;
 }
 
-/// Palavras de um parágrafo em italiano: letras e dígitos. O apóstrofo entre letras une
-/// (l'aria, c'è, dell'acqua = uma palavra); o hífen entre letras também. O apóstrofo no fim
-/// só fica nos truncamentos conhecidos (po', va', di'…). Pontuação nunca é palavra.
+/// Words of an Italian paragraph: letters and digits. An apostrophe between letters joins
+/// (l'aria, c'è, dell'acqua = one word); so does a hyphen between letters. A trailing apostrophe
+/// stays only in known truncations (po', va', di'…). Punctuation is never a word.
 pub fn tokenize(arena: Allocator, text: Str) ![]const Span {
     var out: std.ArrayList(Span) = .empty;
     const view = try std.unicode.Utf8View.init(text);
     var it = view.iterator();
-    // Código a código, guardando a posição em UTF-16 e em bytes.
+    // Codepoint by codepoint, tracking the position in UTF-16 and in bytes.
     var start: ?usize = null; // UTF-16
     var start_byte: usize = 0;
     var pos: usize = 0;
@@ -279,7 +279,7 @@ pub fn tokenize(arena: Allocator, text: Str) ![]const Span {
                 break :blk isWordChar(std.unicode.utf8Decode(peek) catch 0);
             };
             if (joiner and prev_word and next_is_word) {
-                // continua a mesma palavra
+                // same word continues
             } else {
                 var end = pos;
                 if ((cp == '\'' or cp == 0x2019) and isTruncation(text[start_byte..byte])) end += 1;
@@ -379,7 +379,7 @@ fn write(arena: Allocator, db: Db, genres: []const Genre, list: []const Story) !
     try db.exec("VACUUM");
 }
 
-/// Pares (início, fim) em u16 little-endian.
+/// (start, end) pairs as little-endian u16.
 fn spansBlob(arena: Allocator, spans: []const Span) ![]const u8 {
     const out = try arena.alloc(u8, spans.len * 4);
     for (spans, 0..) |sp, i| {
@@ -389,10 +389,10 @@ fn spansBlob(arena: Allocator, spans: []const Span) ![]const u8 {
     return out;
 }
 
-// ---------------------------------------------------------------- testes
+// ---------------------------------------------------------------- tests
 
 fn wordTexts(arena: Allocator, text: Str) ![]const Str {
-    // Converte os spans de volta em texto para comparar (o texto do teste é ASCII + BMP).
+    // Turns the spans back into text to compare (the test text is ASCII + BMP).
     const units = try std.unicode.utf8ToUtf16LeAlloc(arena, text);
     var out: std.ArrayList(Str) = .empty;
     for (try tokenize(arena, text)) |sp| {
@@ -401,7 +401,7 @@ fn wordTexts(arena: Allocator, text: Str) ![]const Str {
     return out.items;
 }
 
-test "palavras, elisões e pontuação" {
+test "words, elisions and punctuation" {
     var arena_state: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena_state.deinit();
     const a = arena_state.allocator();
@@ -411,7 +411,7 @@ test "palavras, elisões e pontuação" {
     for (want, got) |w, g| try std.testing.expectEqualStrings(w, g);
 }
 
-test "aspas no fim não entram na palavra" {
+test "trailing quotes are not part of the word" {
     var arena_state: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena_state.deinit();
     const a = arena_state.allocator();
@@ -421,7 +421,7 @@ test "aspas no fim não entram na palavra" {
     for (want, got) |w, g| try std.testing.expectEqualStrings(w, g);
 }
 
-test "formato-fonte: frases desalinhadas falham" {
+test "source format: misaligned sentences fail" {
     var arena_state: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena_state.deinit();
     const a = arena_state.allocator();

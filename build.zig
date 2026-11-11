@@ -40,10 +40,10 @@ pub fn build(b: *std.Build) void {
     const run = b.addRunArtifact(exe);
     run.addPassthruArgs();
     run.setCwd(b.path("."));
-    b.step("run", "Roda o pipeline: zig build run -- <fetch|dict|stories|pack>").dependOn(&run.step);
+    b.step("run", "Run the pipeline: zig build run -- <fetch|dict|stories|pack [dict|stories]>").dependOn(&run.step);
 
     const tests = b.addTest(.{ .root_module = mod });
     const run_tests = b.addRunArtifact(tests);
     run_tests.setCwd(b.path("."));
-    b.step("test", "Roda os testes").dependOn(&run_tests.step);
+    b.step("test", "Run the tests").dependOn(&run_tests.step);
 }

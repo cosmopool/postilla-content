@@ -1,5 +1,5 @@
-//! Etapas 2–6 do pipeline do dicionário: lê o JSONL do kaikki (it.wiktionary), o wikitext,
-//! as fontes da glosa PT e o NVdB, e grava `out/dict.db`. Campos em dictionary.md.
+//! Steps 2–6 of the dictionary pipeline: reads the kaikki JSONL (it.wiktionary), the wikitext,
+//! the PT gloss sources and the NVdB, and writes `out/dict.db`. Fields in dictionary.md.
 const std = @import("std");
 const Io = std.Io;
 const Allocator = std.mem.Allocator;
@@ -16,11 +16,11 @@ pub fn build(io: Io, gpa: Allocator) !void {
 
     std.debug.print("wikitext…\n", .{});
     const wiki = try readWikitext(io, arena);
-    std.debug.print("  {d} páginas com rel/alter/noconf\n", .{wiki.count()});
+    std.debug.print("  {d} pages with rel/alter/noconf\n", .{wiki.count()});
 
-    std.debug.print("en.wiktionary (pivô)…\n", .{});
+    std.debug.print("en.wiktionary (pivot)…\n", .{});
     const en = try readEnglishGlosses(io, gpa, arena);
-    std.debug.print("  {d} lemas com glosa em inglês\n", .{en.count()});
+    std.debug.print("  {d} lemmas with an English gloss\n", .{en.count()});
 
     std.debug.print("NVdB…\n", .{});
     const nvdb = try readNvdb(io, arena);
@@ -40,7 +40,7 @@ pub fn build(io: Io, gpa: Allocator) !void {
     try readEntries(io, gpa, db, wiki, glosses, nvdb, corrections);
 
     try writeMeta(io, db, arena);
-    std.debug.print("índices e VACUUM…\n", .{});
+    std.debug.print("indexes and VACUUM…\n", .{});
     try db.exec(indexes);
     try db.exec("VACUUM");
 }
@@ -61,7 +61,7 @@ const indexes =
     \\CREATE INDEX form_form_norm ON form(form_norm);
 ;
 
-// ---------------------------------------------------------------- JSONL do kaikki (entrada)
+// ---------------------------------------------------------------- kaikki JSONL (input)
 
 const Str = []const u8;
 const KForm = struct { form: Str = "", tags: []const Str = &.{}, raw_tags: []const Str = &.{}, source: Str = "" };
@@ -95,7 +95,7 @@ const KEntry = struct {
     translations: []const struct { lang_code: Str = "", word: Str = "" } = &.{},
 };
 
-// ---------------------------------------------------------------- verbete (saída, entry.data)
+// ---------------------------------------------------------------- entry (output, entry.data)
 
 const Link = struct { word: Str, note: ?Str = null };
 const Altered = struct { word: Str, kind: Str };
@@ -103,7 +103,7 @@ const Flex = struct { form: Str, tags: Str };
 const Sense = struct { gloss: Str, labels: ?[]const Str = null, examples: ?[]const Str = null };
 const Conj = struct { tense: u8, person: u8, forms: []const Str };
 
-/// Uma linha de `entry.data`. Campo vazio é null e não é gravado.
+/// One `entry.data` row. An empty field is null and is not written.
 const Data = struct {
     word: Str,
     pos: Str,
@@ -132,11 +132,11 @@ fn orNull(comptime T: type, s: []const T) ?[]const T {
     return if (s.len == 0) null else s;
 }
 
-// ---------------------------------------------------------------- tabelas fixas
+// ---------------------------------------------------------------- fixed tables
 
 const Pair = struct { Str, Str };
 
-/// `pos` do kaikki → classe em italiano. Fora da tabela, a entrada não vira verbete.
+/// kaikki `pos` → Italian word class. Outside the table, the entry is not kept.
 const pos_names = std.StaticStringMap(Str).initComptime(.{
     .{ "noun", "sostantivo" },                 .{ "verb", "verbo" },
     .{ "adj", "aggettivo" },                   .{ "adv", "avverbio" },
@@ -151,12 +151,12 @@ const pos_names = std.StaticStringMap(Str).initComptime(.{
     .{ "particle", "particella" },
 });
 
-/// Tags da entrada que aparecem na linha da classe.
+/// Entry tags shown on the word-class line.
 const entry_tags = std.StaticStringMap(Str).initComptime(.{
     .{ "masculine", "maschile" }, .{ "feminine", "femminile" }, .{ "invariable", "invariabile" },
 });
 
-/// Valência do verbo, pelas categorias da entrada.
+/// Verb valency, from the entry's categories.
 const valency_cats = [_]Pair{
     .{ "Verbi intransitivi pronominali_in_italiano", "intransitivo pronominale" },
     .{ "Verbi riflessivi_in_italiano", "riflessivo" },
@@ -164,8 +164,8 @@ const valency_cats = [_]Pair{
     .{ "Verbi intransitivi_in_italiano", "intransitivo" },
 };
 
-/// Rótulos de registro e área → abreviação italiana (dictionary.md, Significati).
-/// Valor sem mapeamento conta no relatório e não aparece.
+/// Register and domain labels → Italian abbreviation (dictionary.md, Significati).
+/// An unmapped value is counted in the report and left out.
 const labels = std.StaticStringMap(Str).initComptime(.{
     // senses[].tags
     .{ "figuratively", "fig." },     .{ "broadly", "estens." },       .{ "rare", "raro" },
@@ -219,7 +219,7 @@ const labels = std.StaticStringMap(Str).initComptime(.{
     .{ "card-games", "giochi" },     .{ "biotechnology", "biotecn." },
 });
 
-/// Pessoa do imperativo, pelo raw_tag (as tags dele não trazem pessoa).
+/// Imperative person, from the raw_tag (its tags carry no person).
 const imper_person = std.StaticStringMap(u8).initComptime(.{
     .{ "tu", 2 }, .{ "lui/lei", 3 }, .{ "noi", 4 }, .{ "voi", 5 }, .{ "essi/esse", 6 },
 });
@@ -234,12 +234,12 @@ fn has(list: []const Str, s: Str) bool {
     return false;
 }
 
-// ---------------------------------------------------------------- etapa 3: wikitext
+// ---------------------------------------------------------------- step 3: wikitext
 
 const Wiki = struct { related: []const Str, altered: []const Altered, confusables: []const Str };
 const WikiMap = std.StringHashMapUnmanaged(Wiki);
 
-/// Lê `{{-rel-}}`, `{{-alter-}}` e `{{-noconf-}}` da seção `{{-it-}}` de cada página.
+/// Reads `{{-rel-}}`, `{{-alter-}}` and `{{-noconf-}}` from each page's `{{-it-}}` section.
 fn readWikitext(io: Io, arena: Allocator) !WikiMap {
     var map: WikiMap = .empty;
     const file = try Io.Dir.cwd().openFile(io, "data/itwiktionary-pages-articles.xml.bz2", .{});
@@ -290,7 +290,7 @@ fn parsePage(arena: Allocator, map: *WikiMap, page: Str) !void {
     const body = page[text_start..];
     const it_at = std.mem.indexOf(u8, body, "== {{-it-}} ==") orelse return;
     var section = body[it_at + 14 ..];
-    // A seção do italiano acaba no próximo título de língua.
+    // The Italian section ends at the next language heading.
     if (std.mem.indexOf(u8, section, "\n== {{-")) |end| section = section[0..end];
 
     var related: std.ArrayList(Str) = .empty;
@@ -356,7 +356,7 @@ fn unescapeXml(arena: Allocator, s: Str) !Str {
     return out.items;
 }
 
-/// Descompressão bzip2 como `std.Io.Reader`, sobre a libbz2. O dump tem um stream só.
+/// bzip2 decompression as a `std.Io.Reader`, on top of libbz2. The dump has a single stream.
 const Bz2Reader = struct {
     const c = @import("c");
     in: *Io.Reader,
@@ -406,11 +406,11 @@ const Bz2Reader = struct {
     }
 };
 
-// ---------------------------------------------------------------- etapa 4: glosa PT
+// ---------------------------------------------------------------- step 4: PT gloss
 
 const EnMap = std.StringHashMapUnmanaged([]const Str);
 
-/// en.wiktionary: "lema\x00classe" → primeira glosa das duas primeiras acepções (só sost., verbo, agg., avv.).
+/// en.wiktionary: "lemma\x00class" → first gloss of the first two senses (only sost., verbo, agg., avv.).
 fn readEnglishGlosses(io: Io, gpa: Allocator, arena: Allocator) !EnMap {
     var map: EnMap = .empty;
     const lines = try arena.create(base.GzLines);
@@ -459,7 +459,7 @@ const Glosses = struct {
     en: EnMap,
 
     fn open(en: EnMap) !Glosses {
-        // O WikDict não tem índice: copia para a memória e indexa por `written_rep`.
+        // WikDict has no index: copy it into memory and index by `written_rep`.
         const itpt = try Db.open(":memory:");
         try itpt.exec(
             \\ATTACH 'file:data/wikdict-it-pt.sqlite3?mode=ro' AS src;
@@ -498,13 +498,13 @@ const Glosses = struct {
         g.enpt.close();
     }
 
-    /// Até 3 traduções em `out` e a origem. `classes`: quantas classes o lema tem no dicionário.
+    /// Up to 3 translations in `out`, plus their source. `classes`: how many word classes the lemma has in the dictionary.
     fn find(g: Glosses, a: Allocator, e: KEntry, pos: Str, classes: usize, out: *std.ArrayList(Str)) !Str {
-        // 1. translations[] do próprio verbete
+        // 1. the entry's own translations[]
         for (e.translations) |t| if (std.mem.eql(u8, t.lang_code, "pt")) try addGloss(a, out, t.word);
         if (out.items.len > 0) return "wikt";
 
-        // 2. WikDict it-pt. Linha sem classe (só a reversa do pt.wiktionary) só para lema de uma classe.
+        // 2. WikDict it-pt. Rows without a class (pt.wiktionary reverse only) only for single-class lemmas.
         const wd = wikdictPos(pos);
         g.q_itpt.text(1, e.word);
         while (try g.q_itpt.step()) {
@@ -518,7 +518,7 @@ const Glosses = struct {
         g.q_itpt.reset();
         if (out.items.len > 0) return "wikdict";
 
-        // 3. pivô en.wiktionary → WikDict en-pt
+        // 3. pivot en.wiktionary → WikDict en-pt
         var key_buf: [512]u8 = undefined;
         const key = std.fmt.bufPrint(&key_buf, "{s}\x00{s}", .{ e.word, pos }) catch return "";
         const en = g.en.get(key) orelse return "";
@@ -526,7 +526,7 @@ const Glosses = struct {
         for (en) |gloss| {
             var cut = gloss;
             if (std.mem.indexOfScalar(u8, cut, '(')) |p| cut = cut[0..p];
-            // A glosa inteira e depois cada parte por vírgula ou ponto e vírgula.
+            // The whole gloss, then each part split on comma or semicolon.
             if (try pivot(g, a, cut, pos, like, out)) return "pivo-en";
             var parts = std.mem.tokenizeAny(u8, cut, ",;");
             while (parts.next()) |p| if (try pivot(g, a, p, pos, like, out)) return "pivo-en";
@@ -575,11 +575,11 @@ fn enLexLike(pos: Str) Str {
     return "%__Adverb__%";
 }
 
-// ---------------------------------------------------------------- NVdB e correções
+// ---------------------------------------------------------------- NVdB and corrections
 
-/// "lema\x00classe" → faixa (1 fondamentale · 2 alto uso · 3 alta disponibilità).
-/// A classe sai das abreviações da lista (`s.m.`, `v.tr.`, `agg.`…); "lema\x00" vale para
-/// qualquer classe quando nenhuma bate.
+/// "lemma\x00class" → band (1 fondamentale · 2 alto uso · 3 alta disponibilità).
+/// The class comes from the list's abbreviations (`s.m.`, `v.tr.`, `agg.`…); "lemma\x00" matches
+/// any class when none does.
 const Nvdb = std.StringHashMapUnmanaged(u8);
 
 fn readNvdb(io: Io, arena: Allocator) !Nvdb {
@@ -589,7 +589,7 @@ fn readNvdb(io: Io, arena: Allocator) !Nvdb {
     while (lines.next()) |l| {
         var cols = std.mem.splitScalar(u8, l, '\t');
         const word = cols.next() orelse continue;
-        _ = cols.next(); // homógrafo
+        _ = cols.next(); // homograph
         const labels_col = cols.next() orelse continue;
         const band = std.fmt.parseInt(u8, cols.next() orelse continue, 10) catch continue;
         try putBand(arena, &map, word, "", band);
@@ -623,7 +623,7 @@ fn bandOf(nvdb: Nvdb, buf: []u8, word: Str, pos: Str) u8 {
     return nvdb.get(k2) orelse 0;
 }
 
-/// corrections.tsv: lema, classe, campo, valor. Campo `gloss`: traduções separadas por " | ".
+/// corrections.tsv: lemma, class, field, value. `gloss` field: translations separated by " | ".
 const Corrections = std.StringHashMapUnmanaged(Str);
 
 fn readCorrections(io: Io, arena: Allocator) !Corrections {
@@ -642,7 +642,7 @@ fn readCorrections(io: Io, arena: Allocator) !Corrections {
     return map;
 }
 
-// ---------------------------------------------------------------- etapas 2, 5 e 6: verbetes e formas
+// ---------------------------------------------------------------- steps 2, 5 and 6: entries and forms
 
 const FormRow = struct { form: Str, lemma: Str, pos: Str };
 
@@ -654,7 +654,7 @@ fn readEntries(io: Io, gpa: Allocator, db: Db, wiki: WikiMap, glosses: Glosses, 
     defer la_state.deinit();
     const lines = try keep.create(base.GzLines);
 
-    // 1ª passada: quantas classes cada lema tem (filtro das linhas sem classe do WikDict).
+    // 1st pass: how many classes each lemma has (filter for WikDict rows without a class).
     var classes: std.StringHashMapUnmanaged(u8) = .empty;
     try lines.open(io, gpa, "data/kaikki-it.jsonl.gz");
     while (try lines.next()) |line| {
@@ -673,7 +673,7 @@ fn readEntries(io: Io, gpa: Allocator, db: Db, wiki: WikiMap, glosses: Glosses, 
     const ins_entry = try db.prepare("INSERT INTO entry (id, word, word_norm, pos, band, data) VALUES (?1, ?2, ?3, ?4, ?5, ?6)");
     defer ins_entry.finalize();
     var forms: std.ArrayList(FormRow) = .empty;
-    // "lema\x00classe" → id, e "lema" → primeiro id, para resolver as formas.
+    // "lemma\x00class" → id, and "lemma" → first id, to resolve the forms.
     var ids: std.StringHashMapUnmanaged(i64) = .empty;
     var json: Io.Writer.Allocating = .init(gpa);
     defer json.deinit();
@@ -692,7 +692,7 @@ fn readEntries(io: Io, gpa: Allocator, db: Db, wiki: WikiMap, glosses: Glosses, 
             report.bad_json += 1;
             continue;
         };
-        // Sentidos form_of alimentam `form`, mesmo numa entrada que também é lema.
+        // form_of senses feed `form`, even in an entry that is also a lemma.
         for (e.senses) |s| for (s.form_of) |f| {
             try forms.append(keep, .{ .form = try keep.dupe(u8, e.word), .lemma = try keep.dupe(u8, f.word), .pos = pos_names.get(e.pos) orelse "" });
         };
@@ -716,7 +716,7 @@ fn readEntries(io: Io, gpa: Allocator, db: Db, wiki: WikiMap, glosses: Glosses, 
         data.gloss = orNull(Str, gl.items);
         if (data.gloss != null) report.with_gloss += 1;
 
-        // Formas da Flessione e da Coniugazione (inclusive com clítico) também levam ao lema.
+        // Flessione and Coniugazione forms (including with a clitic) also lead to the lemma.
         if (data.flex) |fl| for (fl) |f| try forms.append(keep, .{ .form = try keep.dupe(u8, f.form), .lemma = try keep.dupe(u8, e.word), .pos = pos });
         if (data.conj) |cj| for (cj) |cc| for (cc.forms) |f| {
             try forms.append(keep, .{ .form = try keep.dupe(u8, f), .lemma = try keep.dupe(u8, e.word), .pos = pos });
@@ -775,15 +775,15 @@ const Report = struct {
 
     fn print(r: Report) void {
         std.debug.print(
-            \\  verbetes {d} (com glosa PT {d})
-            \\  formas {d} (sem lema {d})
-            \\  JSON inválido {d} · classe fora da tabela {d} · rótulos sem mapeamento {d}
+            \\  entries {d} (with PT gloss {d})
+            \\  forms {d} (without lemma {d})
+            \\  invalid JSON {d} · class not in table {d} · unmapped labels {d}
             \\
         , .{ r.entries, r.with_gloss, r.forms, r.forms_without_lemma, r.bad_json, r.skipped_pos, r.unmapped_labels });
     }
 };
 
-/// Lema: tem ao menos um sentido que não é só forma de outro.
+/// Lemma: has at least one sense that is not just a form of another word.
 fn isLemma(e: KEntry) bool {
     for (e.senses) |s| if (s.form_of.len == 0 and s.alt_of.len == 0 and !has(s.tags, "form-of")) return true;
     return false;
@@ -896,7 +896,7 @@ fn toData(a: Allocator, e: KEntry, pos: Str, wiki: WikiMap, report: *Report) !Da
 }
 
 /// tense: 1 presente · 2 passato prossimo · 3 imperfetto · 4 futuro · 5 imperativo.
-/// Condizionale e congiuntivo vêm sem pessoa nas tags e ficam de fora (DIC-05).
+/// Condizionale and congiuntivo come without a person in the tags and are left out (DIC-05).
 fn tenseOf(tags: []const Str) ?u8 {
     if (has(tags, "imperative")) return 5;
     if (personOf(tags) == 0) return null;
@@ -929,7 +929,7 @@ fn addConj(a: Allocator, conj: *std.ArrayList(Conj), tense: u8, person: u8, form
     try conj.append(a, .{ .tense = tense, .person = person, .forms = one });
 }
 
-/// Sinonimi, Contrari, Parole derivate: a palavra e a nota entre parênteses ("oblò (fig.)").
+/// Sinonimi, Contrari, Parole derivate: the word and the note in parentheses ("oblò (fig.)").
 fn links(a: Allocator, in: []const KLink) ![]const Link {
     var out: std.ArrayList(Link) = .empty;
     for (in) |l| {
@@ -959,7 +959,7 @@ fn writeMeta(io: Io, db: Db, arena: Allocator) !void {
         ins.text(2, r[1]);
         try ins.run();
     }
-    // URL e sha256 de cada fonte (etapa 1).
+    // URL and sha256 of each source (step 1).
     for (base.sources) |s| {
         var path_buf: [256]u8 = undefined;
         const path = try std.fmt.bufPrint(&path_buf, "data/{s}", .{s.file});
@@ -974,7 +974,7 @@ fn writeMeta(io: Io, db: Db, arena: Allocator) !void {
     try ins.run();
 }
 
-test "tempos e pessoas da conjugação" {
+test "conjugation tenses and persons" {
     try std.testing.expectEqual(@as(?u8, 1), tenseOf(&.{ "first-person", "present", "singular" }));
     try std.testing.expectEqual(@as(?u8, 2), tenseOf(&.{ "past", "perfect", "plural", "third-person" }));
     try std.testing.expectEqual(@as(?u8, null), tenseOf(&.{ "past", "perfect", "pluperfect", "plural", "third-person" }));
@@ -983,7 +983,7 @@ test "tempos e pessoas da conjugação" {
     try std.testing.expectEqual(@as(?u8, 5), tenseOf(&.{"imperative"}));
 }
 
-test "seção italiana do wikitext" {
+test "Italian section of the wikitext" {
     var arena_state: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena_state.deinit();
     const a = arena_state.allocator();

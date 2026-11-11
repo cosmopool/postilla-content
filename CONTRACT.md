@@ -1,24 +1,24 @@
-# Contrato dos pacotes
+# Package contract
 
-O que o app Postilla lê dos bancos gerados aqui (ARQ-07). Mudança incompatível neste arquivo sobe o major do pacote (ARQ-12).
+What the Postilla app reads from the databases built here (ARQ-07). An incompatible change to this file bumps the package's major version (ARQ-12).
 
 ```
-zig build run -- fetch     baixa as fontes em data/
+zig build run -- fetch     downloads the sources into data/
 zig build run -- dict      out/dict.db
 zig build run -- stories   out/stories.db
-zig build run -- pack [p]  out/<pacote>-<versão>.db.gz e out/SHA256SUMS (only package p, if given)
+zig build run -- pack [p]  out/<package>-<version>.db.gz and out/SHA256SUMS (only package p, if given)
 zig build test
 ```
 
-## Pacotes
+## Packages
 
-| Arquivo | O que é |
+| File | What it is |
 |---|---|
-| `dict-1.0.0.db.gz` | Dicionário, gzip -9 (v1; zstd volta com as Releases) |
-| `stories-1.0.0.db.gz` | Histórias e traduções, gzip -9 |
-| `SHA256SUMS` | sha256 do `.db` e do `.db.gz` de cada pacote |
+| `dict-1.0.0.db.gz` | Dictionary, gzip -9 (v1; zstd comes back later) |
+| `stories-1.0.0.db.gz` | Stories and translations, gzip -9 |
+| `SHA256SUMS` | sha256 of each package's `.db` and `.db.gz` |
 
-A versão de cada pacote está em `meta.version` e no nome do arquivo.
+Each package's version is in `meta.version` and in the file name.
 
 ## Releases and manifest
 
@@ -51,36 +51,36 @@ CREATE TABLE meta  (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE entry (id INTEGER PRIMARY KEY, word TEXT NOT NULL, word_norm TEXT NOT NULL,
                     pos TEXT NOT NULL, band INTEGER NOT NULL, data TEXT NOT NULL);
 CREATE TABLE form  (form TEXT NOT NULL, form_norm TEXT NOT NULL, entry_id INTEGER NOT NULL);
--- índices: entry(word), entry(word_norm), form(form), form(form_norm)
+-- indexes: entry(word), entry(word_norm), form(form), form(form_norm)
 ```
 
-- `entry`: uma linha por lema e classe. `word` com a grafia original; `word_norm` minúscula e sem acento (ARQ-63).
-- `pos`: a classe em italiano (`sostantivo`, `verbo`, `aggettivo`, `avverbio`, `nome proprio`, `locuzione`…).
-- `band`: faixa do NVdB (ARQ-64): 0 fora · 1 fondamentale · 2 alto uso · 3 alta disponibilità. Não há rank dentro da faixa: o NVdB só publica as faixas.
-- `form`: forma → lema, inclusive as das tabelas de conjugação com clítico ("si siede" → *sedersi*), o particípio e o gerúndio. Uma forma pode levar a mais de um lema ("porta" → *portare*, *porgere*).
-- `entry.id` muda a cada build: o app nunca o guarda (ARQ-35).
-- `meta`: `version`, `wiktionary_dump` (data do dump, AAAA-MM-DD), `license`, `attribution` e uma linha `source.<arquivo>` por fonte, com URL e sha256.
+- `entry`: one row per lemma and word class. `word` in its original spelling; `word_norm` lowercase with accents stripped (ARQ-63).
+- `pos`: the word class in Italian (`sostantivo`, `verbo`, `aggettivo`, `avverbio`, `nome proprio`, `locuzione`…).
+- `band`: NVdB band (ARQ-64): 0 outside · 1 fondamentale · 2 alto uso · 3 alta disponibilità. There is no rank within a band: the NVdB only publishes the bands.
+- `form`: form → lemma, including forms from the conjugation tables with a clitic ("si siede" → *sedersi*), the participle and the gerund. A form can lead to more than one lemma ("porta" → *portare*, *porgere*).
+- `entry.id` changes on every build: the app never stores it (ARQ-35).
+- `meta`: `version`, `wiktionary_dump` (dump date, YYYY-MM-DD), `license`, `attribution`, and one `source.<file>` row per source, with URL and sha256.
 
-`entry.data` é JSON. Campo sem dado não aparece.
+`entry.data` is JSON. Fields with no data are omitted.
 
-| Campo | Tipo | Seção do verbete |
+| Field | Type | Entry section |
 |---|---|---|
-| `word`, `pos` | texto | Lemma e Classe |
-| `tags` | lista: `maschile`, `femminile`, `invariabile` | Classe |
-| `valency` | `transitivo` · `intransitivo` · `intransitivo pronominale` · `riflessivo` | Classe (verbo) |
-| `aux` | `avere` · `essere` | Classe (verbo) |
-| `flex` | lista de `{form, tags}`; `tags` como "plurale", "femminile singolare" | Flessione |
-| `syll` | lista de sílabas, com o acento tônico | Sillabazione |
-| `ipa` | texto | Pronuncia |
-| `gloss` | até 3 traduções em português | Glosa PT |
-| `gloss_src` | `wikt` · `wikdict` · `pivo-en` · `correzione` | (crédito) |
-| `senses` | lista de `{gloss, labels?, examples?}`; `labels` são abreviações (`fig.`, `med.`) | Significati |
-| `conj` | lista de `{tense, person, forms}`; `tense` 1 presente · 2 passato prossimo · 3 imperfetto · 4 futuro · 5 imperativo; `person` 1 io … 6 loro; no imperativo, `forms` de `person` 2 inclui o negativo ("non parlare") | Coniugazione |
-| `participle`, `gerund` | texto | Coniugazione |
-| `etym` | texto | Etimologia |
-| `syn`, `ant`, `derived` | lista de `{word, note?}` | Sinonimi, Contrari, Parole derivate |
-| `related`, `confusables` | lista de palavras | Termini correlati, Da non confondere con |
-| `altered` | lista de `{word, kind}`; `kind` `diminutivo` · `accrescitivo` · `vezzeggiativo` · `peggiorativo` | Alterati |
+| `word`, `pos` | text | Lemma and Classe |
+| `tags` | list: `maschile`, `femminile`, `invariabile` | Classe |
+| `valency` | `transitivo` · `intransitivo` · `intransitivo pronominale` · `riflessivo` | Classe (verb) |
+| `aux` | `avere` · `essere` | Classe (verb) |
+| `flex` | list of `{form, tags}`; `tags` such as "plurale", "femminile singolare" | Flessione |
+| `syll` | list of syllables, with the stress accent | Sillabazione |
+| `ipa` | text | Pronuncia |
+| `gloss` | up to 3 Portuguese translations | Glosa PT |
+| `gloss_src` | `wikt` · `wikdict` · `pivo-en` · `correzione` | (credit) |
+| `senses` | list of `{gloss, labels?, examples?}`; `labels` are abbreviations (`fig.`, `med.`) | Significati |
+| `conj` | list of `{tense, person, forms}`; `tense` 1 presente · 2 passato prossimo · 3 imperfetto · 4 futuro · 5 imperativo; `person` 1 io … 6 loro; in the imperative, the `forms` of `person` 2 include the negative ("non parlare") | Coniugazione |
+| `participle`, `gerund` | text | Coniugazione |
+| `etym` | text | Etimologia |
+| `syn`, `ant`, `derived` | list of `{word, note?}` | Sinonimi, Contrari, Parole derivate |
+| `related`, `confusables` | list of words | Termini correlati, Da non confondere con |
+| `altered` | list of `{word, kind}`; `kind` `diminutivo` · `accrescitivo` · `vezzeggiativo` · `peggiorativo` | Alterati |
 
 ## `stories`
 
@@ -96,14 +96,14 @@ CREATE TABLE paragraph (story_id TEXT NOT NULL, pos INTEGER NOT NULL,
   PRIMARY KEY (story_id, pos)) WITHOUT ROWID;
 ```
 
-- `story.id`: UUID fixo, escrito na fonte (ARQ-36). `level`: 1 A1 · 2 A2 · 3 B1 · 4 B2.
-- `work` e `part`: obra dividida ("Pinocchio", 1). Fora de obra: `''` e 0 (LEI-10).
-- `minutes`: palavras ÷ velocidade do nível (A1 60, A2 80, B1 100, B2 120 palavras/min), para cima.
-- `paragraph.pos`: posição do parágrafo, a partir de 0.
-- Spans (ARQ-50): pares `(início, fim)` em u16 little-endian, 4 bytes por par, em **unidades UTF-16** do texto do parágrafo (como o Dart indexa uma `String`). `it_words`: palavras em italiano; `it_sents` e `pt_sents`: frases, alinhadas 1:1 (TRA-08). Não há spans de palavra em português: nada no app toca palavra em português (TRA-04).
-- Palavra: letras e dígitos; o apóstrofo e o hífen entre letras unem (*l'aria*, *c'è*, *porta-finestra*); o apóstrofo final fica nos truncamentos (*po'*, *va'*). Pontuação nunca é palavra. `words` conta essas palavras.
+- `story.id`: fixed UUID, written in the source (ARQ-36). `level`: 1 A1 · 2 A2 · 3 B1 · 4 B2.
+- `work` and `part`: a work split into parts ("Pinocchio", 1). Outside a work: `''` and 0 (LEI-10).
+- `minutes`: words ÷ the level's reading speed (A1 60, A2 80, B1 100, B2 120 words/min), rounded up.
+- `paragraph.pos`: the paragraph's position, starting at 0.
+- Spans (ARQ-50): `(start, end)` pairs as little-endian u16, 4 bytes per pair, in **UTF-16 units** of the paragraph text (the way Dart indexes a `String`). `it_words`: Italian words; `it_sents` and `pt_sents`: sentences, aligned 1:1 (TRA-08). There are no Portuguese word spans: nothing in the app taps a Portuguese word (TRA-04).
+- Word: letters and digits; an apostrophe or hyphen between letters joins (*l'aria*, *c'è*, *porta-finestra*); a trailing apostrophe stays in truncations (*po'*, *va'*). Punctuation is never a word. `words` counts these words.
 
-## Formato-fonte das histórias
+## Story source format
 
 `stories/<slug>.txt`:
 
@@ -113,23 +113,23 @@ title: Il treno per Bologna
 subtitle: Marta va a trovare la nonna dopo due anni.
 level: A2
 genre: viaggio
-work: Pinocchio        (opcional, junto com part)
+work: Pinocchio        (optional, together with part)
 part: 1
 
-Frase em italiano.
-Outra frase.
+Italian sentence.
+Another sentence.
 --
-Frase em português.
-Outra frase.
+Portuguese sentence.
+Another sentence.
 
-(próximo parágrafo)
+(next paragraph)
 ```
 
-Uma frase por linha; o número de linhas em italiano e em português de cada parágrafo é igual, senão o build falha. `stories/genres.txt`: `id | nome PT | nome IT`.
+One sentence per line; each paragraph must have as many Italian lines as Portuguese lines, or the build fails. `stories/genres.txt`: `id | PT name | IT name`.
 
-## Arquivos-fonte escritos à mão
+## Hand-written source files
 
-| Arquivo | O que é |
+| File | What it is |
 |---|---|
-| `nvdb.tsv` | NVdB (De Mauro, 2016): lema, homógrafo, classes, faixa. Extraído uma vez do PDF da Internazionale por `tools/nvdb_extract.py` (faixa pela fonte: negrito, normal, itálico) |
-| `corrections.tsv` | lema, classe, campo, valor. Campo `gloss`: traduções separadas por ` \| ` |
+| `nvdb.tsv` | NVdB (De Mauro, 2016): lemma, homograph, classes, band. Extracted once from the Internazionale PDF by `tools/nvdb_extract.py` (band from the font: bold, regular, italic) |
+| `corrections.tsv` | lemma, class, field, value. `gloss` field: translations separated by ` \| ` |
