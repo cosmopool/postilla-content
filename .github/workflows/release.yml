@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Package and version from tag
         id: tag
@@ -55,7 +55,7 @@ jobs:
       # keeps the same file across builds until the source list changes.
       - name: Cache sources
         if: steps.tag.outputs.pkg == 'dict'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: data
           key: data-${{ hashFiles('src/main.zig') }}
@@ -121,9 +121,9 @@ jobs:
             entries/*.json > site/content/manifest.json
           cat site/content/manifest.json
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
