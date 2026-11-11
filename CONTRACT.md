@@ -6,7 +6,7 @@ O que o app Postilla lê dos bancos gerados aqui (ARQ-07). Mudança incompatíve
 zig build run -- fetch     baixa as fontes em data/
 zig build run -- dict      out/dict.db
 zig build run -- stories   out/stories.db
-zig build run -- pack      out/<pacote>-<versão>.db.gz e out/SHA256SUMS
+zig build run -- pack [p]  out/<pacote>-<versão>.db.gz e out/SHA256SUMS (only package p, if given)
 zig build test
 ```
 
@@ -19,6 +19,30 @@ zig build test
 | `SHA256SUMS` | sha256 do `.db` e do `.db.gz` de cada pacote |
 
 A versão de cada pacote está em `meta.version` e no nome do arquivo.
+
+## Releases and manifest
+
+One tag per package and version: `dict-v1.1.0`, `stories-v1.2.0`. The tag's version must match `version` in `src/<package>.zig`, or the `release` workflow fails. Each Release carries `<package>-<version>.db.gz`, `SHA256SUMS` and `<package>-<version>.json` (the manifest entry).
+
+The manifest (ARQ-06, ARQ-20) lives at `https://postilla.kaiodelphino.com/content/manifest.json`, on this repository's Pages. Every Release rebuilds it from the highest published version of each package. A package with no Release is left out.
+
+```json
+{
+  "packages": {
+    "dict": {
+      "version": "1.0.0",
+      "url": "https://github.com/cosmopool/postilla-content/releases/download/dict-v1.0.0/dict-1.0.0.db.gz",
+      "size": 22829235,
+      "gz_sha256": "…",
+      "db_sha256": "…",
+      "db_size": 88629248
+    },
+    "stories": { "…": "…" }
+  }
+}
+```
+
+`size` and `gz_sha256` refer to the downloaded `.db.gz`; `db_sha256` and `db_size` to the decompressed `.db`.
 
 ## `dict`
 
