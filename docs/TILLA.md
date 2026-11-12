@@ -4,6 +4,8 @@ One story in a single standalone file: its metadata, every paragraph in Italian 
 
 The file is shipped gzip-compressed (`.tilla.gz`, RFC 1952). Everything below describes the decompressed bytes.
 
+The same layout is in machine-readable form in [tilla.ksy](tilla.ksy) (Kaitai Struct).
+
 ## Encoding
 
 - Big-endian (network byte order) throughout.
