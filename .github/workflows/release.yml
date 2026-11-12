@@ -6,7 +6,7 @@
 # The tag's version must match `version` in src/<package>.zig. The Release carries
 # <package>-<version>.db.gz, SHA256SUMS and <package>-<version>.json (the manifest entry).
 # Then the manifest is rebuilt from the highest published version of each package and
-# deployed to Pages at /content/manifest.json. Format in CONTRACT.md.
+# deployed to Pages at /content/manifest.json. Format in docs/CONTRACT.md.
 name: release
 
 on:

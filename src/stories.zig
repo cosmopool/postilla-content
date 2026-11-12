@@ -1,5 +1,5 @@
 //! `stories` package: reads `stories/*.txt` and `stories/genres.txt`, writes `out/stories.db`.
-//! Source format and schema in CONTRACT.md. A story with a format error fails the build.
+//! Source format and schema in docs/CONTRACT.md. A story with a format error fails the build.
 const std = @import("std");
 const Io = std.Io;
 const Allocator = std.mem.Allocator;

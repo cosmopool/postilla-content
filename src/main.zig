@@ -1,5 +1,5 @@
 //! Postilla content pipeline: `fetch`, `dict`, `stories`, `pack`.
-//! Reads from `data/`, writes to `out/`. Database contract in CONTRACT.md.
+//! Reads from `data/`, writes to `out/`. Database contract in docs/CONTRACT.md.
 const std = @import("std");
 const Io = std.Io;
 const c = @import("c");
