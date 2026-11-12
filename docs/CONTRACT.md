@@ -103,6 +103,10 @@ CREATE TABLE paragraph (story_id TEXT NOT NULL, pos INTEGER NOT NULL,
 - Spans (ARQ-50): `(start, end)` pairs as little-endian u16, 4 bytes per pair, in **UTF-16 units** of the paragraph text (the way Dart indexes a `String`). `it_words`: Italian words; `it_sents` and `pt_sents`: sentences, aligned 1:1 (TRA-08). There are no Portuguese word spans: nothing in the app taps a Portuguese word (TRA-04).
 - Word: letters and digits; an apostrophe or hyphen between letters joins (*l'aria*, *c'è*, *porta-finestra*); a trailing apostrophe stays in truncations (*po'*, *va'*). Punctuation is never a word. `words` counts these words.
 
+## Story files (`.tilla`)
+
+Each story is also published on its own, as `.tilla.gz` (text, translation, spans and sentence times) plus `.opus` (narration). The app downloads them and writes the story into its database, replacing that story's rows. The same build writes both these files and `stories.db` from the same sources, so a story's rows are the same whichever one the app got them from. Format in [TILLA.md](TILLA.md).
+
 ## Story source format
 
 `stories/<slug>.txt`:
