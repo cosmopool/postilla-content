@@ -15,7 +15,7 @@ zig build test
 | File | What it is |
 |---|---|
 | `dict-1.0.0.db.gz` | Dictionary, gzip -9 (v1; zstd comes back later) |
-| `stories-1.0.0.db.gz` | Stories and translations, gzip -9 |
+| `stories-2.0.0.db.gz` | Stories and translations, gzip -9 |
 | `SHA256SUMS` | sha256 of each package's `.db` and `.db.gz` |
 
 Each package's version is in `meta.version` and in the file name.
@@ -100,7 +100,7 @@ CREATE TABLE paragraph (story_id TEXT NOT NULL, pos INTEGER NOT NULL,
 - `work` and `part`: a work split into parts ("Pinocchio", 1). Outside a work: `''` and 0 (LEI-10).
 - `minutes`: words ÷ the level's reading speed (A1 60, A2 80, B1 100, B2 120 words/min), rounded up.
 - `paragraph.pos`: the paragraph's position, starting at 0.
-- Spans (ARQ-50): `(start, end)` pairs as little-endian u16, 4 bytes per pair, in **UTF-16 units** of the paragraph text (the way Dart indexes a `String`). `it_words`: Italian words; `it_sents` and `pt_sents`: sentences, aligned 1:1 (TRA-08). There are no Portuguese word spans: nothing in the app taps a Portuguese word (TRA-04).
+- Spans (ARQ-50): `(start, end)` pairs as big-endian (network byte order) u16, 4 bytes per pair, in **UTF-16 units** of the paragraph text (the way Dart indexes a `String`). `it_words`: Italian words; `it_sents` and `pt_sents`: sentences, aligned 1:1 (TRA-08). There are no Portuguese word spans: nothing in the app taps a Portuguese word (TRA-04).
 - Word: letters and digits; an apostrophe or hyphen between letters joins (*l'aria*, *c'è*, *porta-finestra*); a trailing apostrophe stays in truncations (*po'*, *va'*). Punctuation is never a word. `words` counts these words.
 
 ## Story files (`.tilla`)

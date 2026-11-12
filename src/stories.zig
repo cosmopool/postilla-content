@@ -6,7 +6,7 @@ const Allocator = std.mem.Allocator;
 const base = @import("main.zig");
 const Db = base.Db;
 
-pub const version = "1.0.0";
+pub const version = "2.0.0";
 const out_path = "out/stories.db";
 
 const Str = []const u8;
@@ -379,12 +379,12 @@ fn write(arena: Allocator, db: Db, genres: []const Genre, list: []const Story) !
     try db.exec("VACUUM");
 }
 
-/// (start, end) pairs as little-endian u16.
+/// (start, end) pairs as big-endian (network byte order) u16.
 fn spansBlob(arena: Allocator, spans: []const Span) ![]const u8 {
     const out = try arena.alloc(u8, spans.len * 4);
     for (spans, 0..) |sp, i| {
-        std.mem.writeInt(u16, out[i * 4 ..][0..2], sp.start, .little);
-        std.mem.writeInt(u16, out[i * 4 + 2 ..][0..2], sp.end, .little);
+        std.mem.writeInt(u16, out[i * 4 ..][0..2], sp.start, .big);
+        std.mem.writeInt(u16, out[i * 4 + 2 ..][0..2], sp.end, .big);
     }
     return out;
 }

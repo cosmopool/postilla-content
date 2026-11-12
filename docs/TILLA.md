@@ -6,7 +6,7 @@ The file is shipped gzip-compressed (`.tilla.gz`, RFC 1952). Everything below de
 
 ## Encoding
 
-- Little-endian throughout.
+- Big-endian (network byte order) throughout.
 - `u8`, `u16`, `u32`: unsigned integers of 1, 2 and 4 bytes.
 - `str`: `u32` byte length, then that many bytes of UTF-8. No terminator.
 - `blob`: `u32` byte length, then that many raw bytes.
@@ -89,18 +89,18 @@ The start of a file for a one-paragraph story, sizes in brackets:
 01                         version 1
 D0 15 95 18 99 CC 46 F0    id d0159518-99cc-46f0-
 BE F2 B5 B6 F6 F9 A7 6D       bef2-b5b6f6f9a76d
-14 00 00 00                title length 20
+00 00 00 14                title length 20
 49 6C 20 74 72 65 6E 6F …  "Il treno per Bologna"
 …                          subtitle, level, genre, work, part, words, minutes
-01 00                      paragraph_count 1
-1C 00 00 00                it length 28 (UTF-8 bytes; "è" takes 2)
+00 01                      paragraph_count 1
+00 00 00 1C                it length 28 (UTF-8 bytes; "è" takes 2)
 53 6F 6E 6F 20 6C 65 20 …  "Sono le otto. Ana è a Roma."
 …                          pt, words, it_words
-08 00 00 00                it_sents: 2 pairs
-00 00 0D 00                  (0, 13)  "Sono le otto."
-0E 00 1B 00                  (14, 27) "Ana è a Roma."
+00 00 00 08                it_sents: 2 pairs
+00 00 00 0D                  (0, 13)  "Sono le otto."
+00 0E 00 1B                  (14, 27) "Ana è a Roma."
 …                          pt_sents
-10 00 00 00                it_sent_times: 2 pairs
-00 00 00 00 DC 05 00 00      (0 ms, 1500 ms)
-40 06 00 00 …                (1600 ms, …) second sentence
+00 00 00 10                it_sent_times: 2 pairs
+00 00 00 00 00 00 05 DC      (0 ms, 1500 ms)
+00 00 06 40 …                (1600 ms, …) second sentence
 ```
