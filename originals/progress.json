@@ -12,8 +12,8 @@
     "downloaded": 404,
     "selected": 9,
     "adapted": 0,
-    "translated": 1,
-    "reviewed": 0,
+    "translated": 0,
+    "reviewed": 1,
     "published": 0,
     "total": 414
   },
@@ -2286,7 +2286,7 @@
           "file": "verga-vita-dei-campi/la-lupa.txt",
           "title": "La Lupa",
           "words": 1498,
-          "status": "translated",
+          "status": "reviewed",
           "batch": "pilot",
           "level": "A1",
           "story": [
