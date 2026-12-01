@@ -57,7 +57,7 @@ CREATE TABLE form  (form TEXT NOT NULL, form_norm TEXT NOT NULL, entry_id INTEGE
 - `entry`: one row per lemma and word class. `word` in its original spelling; `word_norm` lowercase with accents stripped (ARQ-63).
 - `pos`: the word class in Italian (`sostantivo`, `verbo`, `aggettivo`, `avverbio`, `nome proprio`, `locuzione`…).
 - `band`: NVdB band (ARQ-64): 0 outside · 1 fondamentale · 2 alto uso · 3 alta disponibilità. There is no rank within a band: the NVdB only publishes the bands.
-- `form`: form → lemma, including forms from the conjugation tables with a clitic ("si siede" → *sedersi*), the participle and the gerund. A form can lead to more than one lemma ("porta" → *portare*, *porgere*).
+- `form`: form → lemma, including the lemma itself ("legno" → *legno*), forms from the conjugation tables with a clitic ("si siede" → *sedersi*), the participle and the gerund. A form can lead to more than one lemma ("porta" → *portare*, *porgere*).
 - `entry.id` changes on every build: the app never stores it (ARQ-35).
 - `meta`: `version`, `wiktionary_dump` (dump date, YYYY-MM-DD), `license`, `attribution`, and one `source.<file>` row per source, with URL and sha256.
 

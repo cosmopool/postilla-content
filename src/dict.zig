@@ -716,6 +716,8 @@ fn readEntries(io: Io, gpa: Allocator, db: Db, wiki: WikiMap, glosses: Glosses, 
         data.gloss = orNull(Str, gl.items);
         if (data.gloss != null) report.with_gloss += 1;
 
+        // The lemma leads to itself: lookups only search `form` (tilla.md, Looking a word up).
+        try forms.append(keep, .{ .form = try keep.dupe(u8, e.word), .lemma = try keep.dupe(u8, e.word), .pos = pos });
         // Flessione and Coniugazione forms (including with a clitic) also lead to the lemma.
         if (data.flex) |fl| for (fl) |f| try forms.append(keep, .{ .form = try keep.dupe(u8, f.form), .lemma = try keep.dupe(u8, e.word), .pos = pos });
         if (data.conj) |cj| for (cj) |cc| for (cc.forms) |f| {
