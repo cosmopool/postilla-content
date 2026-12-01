@@ -624,6 +624,7 @@ fn bandOf(nvdb: Nvdb, buf: []u8, word: Str, pos: Str) u8 {
 }
 
 /// corrections.tsv: lemma, class, field, value. `gloss` field: translations separated by " | ".
+/// `band` field: the NVdB band of an entry the NVdB lists under another lemma ("della" → di).
 const Corrections = std.StringHashMapUnmanaged(Str);
 
 fn readCorrections(io: Io, arena: Allocator) !Corrections {
@@ -735,7 +736,9 @@ fn readEntries(io: Io, gpa: Allocator, db: Db, wiki: WikiMap, glosses: Glosses, 
         ins_entry.text(2, e.word);
         ins_entry.text(3, base.normalize(&norm_buf, e.word));
         ins_entry.text(4, pos);
-        ins_entry.int(5, bandOf(nvdb, &key_buf, e.word, pos));
+        const band_key = std.fmt.bufPrint(&key_buf, "{s}\x00{s}\x00band", .{ e.word, pos }) catch "";
+        const band_fix = if (corrections.get(band_key)) |v| std.fmt.parseInt(u8, v, 10) catch null else null;
+        ins_entry.int(5, band_fix orelse bandOf(nvdb, &key_buf, e.word, pos));
         ins_entry.text(6, json.written());
         try ins_entry.run();
 
