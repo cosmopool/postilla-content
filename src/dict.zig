@@ -6,7 +6,7 @@ const Allocator = std.mem.Allocator;
 const base = @import("main.zig");
 const Db = base.Db;
 
-pub const version = "1.1.0";
+pub const version = "1.1.1";
 const out_path = "out/dict.db";
 
 pub fn build(io: Io, gpa: Allocator) !void {
@@ -964,6 +964,13 @@ fn writeMeta(io: Io, db: Db, arena: Allocator) !void {
         ins.text(2, r[1]);
         try ins.run();
     }
+    // The day this build ran, UTC: unlike the dump date, it changes with every build.
+    const secs: std.time.epoch.EpochSeconds = .{ .secs = @intCast(Io.Clock.real.now(io).toSeconds()) };
+    const day = secs.getEpochDay().calculateYearDay();
+    const md = day.calculateMonthDay();
+    ins.text(1, "build_date");
+    ins.text(2, try std.fmt.allocPrint(arena, "{d:0>4}-{d:0>2}-{d:0>2}", .{ day.year, md.month.numeric(), md.day_index + 1 }));
+    try ins.run();
     // URL and sha256 of each source (step 1).
     for (base.sources) |s| {
         var path_buf: [256]u8 = undefined;

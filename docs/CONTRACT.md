@@ -14,7 +14,7 @@ zig build test
 
 | File | What it is |
 |---|---|
-| `dict-1.1.0.db.gz` | Dictionary, gzip -9 (v1; zstd comes back later) |
+| `dict-1.1.1.db.gz` | Dictionary, gzip -9 (v1; zstd comes back later) |
 | `stories-2.0.0.db.gz` | Stories and translations, gzip -9 |
 | `SHA256SUMS` | sha256 of each package's `.db` and `.db.gz` |
 
@@ -50,7 +50,7 @@ CREATE TABLE form  (form TEXT NOT NULL, form_norm TEXT NOT NULL, entry_id INTEGE
 - `band`: NVdB band (ARQ-64): 0 outside · 1 fondamentale · 2 alto uso · 3 alta disponibilità. There is no rank within a band: the NVdB only publishes the bands.
 - `form`: form → lemma, including the lemma itself ("legno" → *legno*), forms from the conjugation tables with a clitic ("si siede" → *sedersi*), the participle and the gerund. A form can lead to more than one lemma ("porta" → *portare*, *porgere*).
 - `entry.id` changes on every build: the app never stores it (ARQ-35).
-- `meta`: `version`, `wiktionary_dump` (dump date, YYYY-MM-DD), `license`, `attribution`, and one `source.<file>` row per source, with URL and sha256.
+- `meta`: `version`, `wiktionary_dump` (dump date, YYYY-MM-DD), `build_date` (the day the build ran, UTC, YYYY-MM-DD; since 1.1.1), `license`, `attribution`, and one `source.<file>` row per source, with URL and sha256.
 
 `entry.data` is JSON. Fields with no data are omitted.
 
