@@ -20,29 +20,20 @@ zig build test
 
 Each package's version is in `meta.version` and in the file name.
 
-## Releases and manifest
+## Publishing
 
-One tag per package and version: `dict-v1.1.0`, `stories-v1.2.0`. The tag's version must match `version` in `src/<package>.zig`, or the `release` workflow fails. Each Release carries `<package>-<version>.db.gz`, `SHA256SUMS` and `<package>-<version>.json` (the manifest entry).
+Only `dict` is published, to the public R2 bucket the stories live in (postilla-backend `docs/specification.md`); the app and the backend read only R2. This replaces the GitHub Releases manifest on Pages (ARQ-06, ARQ-20) for delivery. `tools/publish_dict.sh <dict-X.Y.Z.db.gz>` does it, in this order:
 
-The manifest (ARQ-06, ARQ-20) lives at `https://postilla.kaiodelphino.com/content/manifest.json`, on this repository's Pages. Every Release rebuilds it from the highest published version of each package. A package with no Release is left out.
+1. Uploads `dict/<sha256>.db.gz`, `sha256` being the `.db.gz`'s. A key is never overwritten: if it is already there with another size, the script fails.
+2. Only then overwrites `dict/latest`: one ASCII line, the lowercase hex sha256, a space, the `.db.gz`'s size in bytes and `\n`.
 
-```json
-{
-  "packages": {
-    "dict": {
-      "version": "1.0.0",
-      "url": "https://github.com/cosmopool/postilla-content/releases/download/dict-v1.0.0/dict-1.0.0.db.gz",
-      "size": 22829235,
-      "gz_sha256": "…",
-      "db_sha256": "…",
-      "db_size": 88629248
-    },
-    "stories": { "…": "…" }
-  }
-}
+```
+3f2a…c9e1 22829235
 ```
 
-`size` and `gz_sha256` refer to the downloaded `.db.gz`; `db_sha256` and `db_size` to the decompressed `.db`.
+Uploading the file before the pointer means a reader that sees a new `dict/latest` always finds its file. The `.gz` goes up with `Content-Type: application/gzip`, `Cache-Control: public, max-age=31536000, immutable` and no `Content-Encoding`; `dict/latest` with `Cache-Control: no-cache`.
+
+The `release` workflow runs it: a `dict-vX.Y.Z` tag (its version must match `version` in `src/dict.zig`) builds, tests and packs the dictionary, keeps it in the tag's GitHub Release as an archive, and publishes it to staging's bucket; running the workflow by hand with the tag (`gh workflow run release -f tag=dict-vX.Y.Z`) publishes that same `.gz` to production after checking it against the Release's `SHA256SUMS`. Each GitHub environment (`staging`, `production`) holds `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`, from postilla-backend's `infra` (`tofu output -raw content_build_env_staging` and `content_build_env`). R2 tokens cover a whole bucket, not a prefix: the build writes only under `dict/` and never touches `stories/`, which is the backend's.
 
 ## `dict`
 

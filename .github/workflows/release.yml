@@ -1,129 +1,117 @@
-# Publishes one package per tag, plus the manifest the app reads (ARQ-05, ARQ-06, ARQ-20).
+# Builds the dictionary on a dict-vX.Y.Z tag and publishes it to staging's R2 bucket; running
+# the workflow by hand with that tag promotes the same .gz to production (docs/CONTRACT.md,
+# Publishing). The tag's Release keeps each build as an archive; nothing reads it.
 #
-#   git tag dict-v1.1.0 && git push origin dict-v1.1.0
-#   git tag stories-v1.2.0 && git push origin stories-v1.2.0
+#   git tag dict-v1.1.0 && git push origin dict-v1.1.0     builds, publishes to staging
+#   gh workflow run release -f tag=dict-v1.1.0              publishes that build to production
 #
-# The tag's version must match `version` in src/<package>.zig. The Release carries
-# <package>-<version>.db.gz, SHA256SUMS and <package>-<version>.json (the manifest entry).
-# Then the manifest is rebuilt from the highest published version of each package and
-# deployed to Pages at /content/manifest.json. Format in docs/CONTRACT.md.
+# Secrets, per GitHub environment (staging, production): R2_ACCOUNT_ID, R2_ACCESS_KEY_ID,
+# R2_SECRET_ACCESS_KEY, R2_BUCKET, from postilla-backend/infra (`tofu output -raw
+# content_build_env_staging` and `content_build_env`).
 name: release
 
 on:
   push:
-    tags: ["dict-v*", "stories-v*"]
-  workflow_dispatch: # only rebuilds the manifest
+    tags: ["dict-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Build to publish to production (dict-vX.Y.Z)"
+        required: true
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
-  package:
+  staging:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    environment: staging
     steps:
       - uses: actions/checkout@v7
 
-      - name: Package and version from tag
+      - name: Version from tag
         id: tag
         run: |
-          tag="$GITHUB_REF_NAME"
-          pkg="${tag%%-v*}"
-          ver="${tag#*-v}"
+          ver="${GITHUB_REF_NAME#dict-v}"
           if ! [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::$tag: version must be X.Y.Z"; exit 1
+            echo "::error::$GITHUB_REF_NAME: version must be X.Y.Z"; exit 1
           fi
-          src=$(sed -n 's/^pub const version = "\(.*\)";$/\1/p' "src/$pkg.zig")
+          src=$(sed -n 's/^pub const version = "\(.*\)";$/\1/p' src/dict.zig)
           if [ "$src" != "$ver" ]; then
-            echo "::error::$tag, but src/$pkg.zig is at $src"; exit 1
+            echo "::error::$GITHUB_REF_NAME, but src/dict.zig is at $src"; exit 1
           fi
-          echo "pkg=$pkg" >> "$GITHUB_OUTPUT"
           echo "ver=$ver" >> "$GITHUB_OUTPUT"
 
       - uses: mlugg/setup-zig@v2 # version from minimum_zig_version in build.zig.zon
 
       - run: zig build test
 
-      # The dict sources are ~165 MB. kaikki-it has no dated URL, so the cache also
-      # keeps the same file across builds until the source list changes.
+      # The sources are ~165 MB. kaikki-it has no dated URL, so the cache also keeps the
+      # same file across builds until the source list changes.
       - name: Cache sources
-        if: steps.tag.outputs.pkg == 'dict'
         uses: actions/cache@v6
         with:
           path: data
           key: data-${{ hashFiles('src/main.zig') }}
 
       - name: Fetch sources
-        if: steps.tag.outputs.pkg == 'dict'
         run: zig build run -- fetch
 
       - name: Build and pack
         run: |
-          zig build run -- ${{ steps.tag.outputs.pkg }}
-          zig build run -- pack ${{ steps.tag.outputs.pkg }}
-
-      - name: Manifest entry
-        env:
-          PKG: ${{ steps.tag.outputs.pkg }}
-          VER: ${{ steps.tag.outputs.ver }}
-        run: |
-          gz="out/$PKG-$VER.db.gz"
-          db="out/$PKG.db"
-          jq -n \
-            --arg version "$VER" \
-            --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$PKG-$VER.db.gz" \
-            --argjson size "$(stat -c %s "$gz")" \
-            --arg gz_sha256 "$(sha256sum "$gz" | cut -d' ' -f1)" \
-            --arg db_sha256 "$(sha256sum "$db" | cut -d' ' -f1)" \
-            --argjson db_size "$(stat -c %s "$db")" \
-            '{$version, $url, $size, $gz_sha256, $db_sha256, $db_size}' > "out/$PKG-$VER.json"
-          cat "out/$PKG-$VER.json"
+          zig build run -- dict
+          zig build run -- pack dict
 
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-          PKG: ${{ steps.tag.outputs.pkg }}
           VER: ${{ steps.tag.outputs.ver }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            "out/$PKG-$VER.db.gz" out/SHA256SUMS "out/$PKG-$VER.json" \
-            --title "$PKG $VER" \
+          gh release create "$GITHUB_REF_NAME" "out/dict-$VER.db.gz" out/SHA256SUMS \
+            --title "dict $VER" \
             --notes "$(printf '```\n%s\n```' "$(cat out/SHA256SUMS)")"
 
-  manifest:
-    needs: package
-    if: always() && (needs.package.result == 'success' || github.event_name == 'workflow_dispatch')
+      - name: Publish to staging
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: tools/publish_dict.sh "out/dict-${{ steps.tag.outputs.ver }}.db.gz"
+
+  production:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}content/manifest.json
+    timeout-minutes: 15
+    environment: production
     steps:
-      - name: Build manifest
+      - uses: actions/checkout@v7
+
+      - name: Download the build
+        id: build
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
         run: |
-          mkdir -p site/content entries
-          tags=$(gh release list --limit 1000 --exclude-drafts --exclude-pre-releases --json tagName --jq '.[].tagName')
-          for pkg in dict stories; do
-            tag=$(printf '%s\n' "$tags" | grep -E "^$pkg-v[0-9]+\.[0-9]+\.[0-9]+$" | sort -V | tail -n1 || true)
-            [ -n "$tag" ] || continue
-            gh release download "$tag" --pattern "$pkg-*.json" --output "entries/$pkg.json"
-          done
-          jq -n '{packages: (reduce inputs as $e ({}; . + {(input_filename | ltrimstr("entries/") | rtrimstr(".json")): $e}))}' \
-            entries/*.json > site/content/manifest.json
-          cat site/content/manifest.json
+          ver="${TAG#dict-v}"
+          if ! [[ "$TAG" == dict-v* && "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::$TAG: must be dict-vX.Y.Z"; exit 1
+          fi
+          mkdir -p out
+          gh release download "$TAG" --dir out --pattern "dict-$ver.db.gz" --pattern SHA256SUMS
+          (cd out && grep " dict-$ver.db.gz\$" SHA256SUMS | sha256sum -c -)
+          echo "gz=out/dict-$ver.db.gz" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - name: Publish to production
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: tools/publish_dict.sh "${{ steps.build.outputs.gz }}"
