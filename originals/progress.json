@@ -1,0 +1,4362 @@
+{
+  "updated": "2026-12-01",
+  "stages": [
+    "downloaded",
+    "selected",
+    "adapted",
+    "translated",
+    "reviewed",
+    "published"
+  ],
+  "summary": {
+    "downloaded": 404,
+    "selected": 9,
+    "adapted": 0,
+    "translated": 1,
+    "reviewed": 0,
+    "published": 0,
+    "total": 414
+  },
+  "missing": [
+    {
+      "author": "Luigi Capuana",
+      "work": "Le paesane",
+      "reason": "not on Wikisource or Liber Liber; Liber Liber has Nuove paesane (1898)"
+    },
+    {
+      "author": "Gabriele D'Annunzio",
+      "work": "Novelle della Pescara",
+      "reason": "Liber Liber file holds only 6 of 18 novelle"
+    }
+  ],
+  "works": [
+    {
+      "dir": "pirandello-novelle-per-un-anno",
+      "author": "Luigi Pirandello",
+      "work": "Novelle per un anno",
+      "stories": [
+        {
+          "file": "pirandello-novelle-per-un-anno/scialle-nero.txt",
+          "title": "Scialle nero",
+          "words": 9391,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/prima-notte.txt",
+          "title": "Prima notte",
+          "words": 2881,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-fumo.txt",
+          "title": "Il “fumo„",
+          "words": 12501,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-tabernacolo.txt",
+          "title": "Il tabernacolo",
+          "words": 3790,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/difesa-del-meola.txt",
+          "title": "Difesa del Mèola",
+          "words": 2707,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/i-fortunati.txt",
+          "title": "I fortunati",
+          "words": 3162,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/visto-che-non-piove.txt",
+          "title": "Visto che non piove",
+          "words": 2336,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/formalita.txt",
+          "title": "Formalità",
+          "words": 7481,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-ventaglino.txt",
+          "title": "Il Ventaglino",
+          "words": 1973,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/e-due.txt",
+          "title": "E due!",
+          "words": 2834,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/amicissimi.txt",
+          "title": "Amicissimi",
+          "words": 2634,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/se.txt",
+          "title": "Se...",
+          "words": 2384,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/rimedio-la-geografia.txt",
+          "title": "Rimedio: La Geografia",
+          "words": 2375,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/risposta.txt",
+          "title": "Risposta",
+          "words": 2241,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-pipistrello.txt",
+          "title": "Il Pipistrello",
+          "words": 3081,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-vita-nuda.txt",
+          "title": "La vita nuda",
+          "words": 4894,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-toccatina.txt",
+          "title": "La toccatina",
+          "words": 3282,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/acqua-amara.txt",
+          "title": "Acqua amara",
+          "words": 4792,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/pallino-e-mimi.txt",
+          "title": "Pallino e Mimì",
+          "words": 3710,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/nel-segno.txt",
+          "title": "Nel segno",
+          "words": 2322,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-casa-del-granella.txt",
+          "title": "La casa del Granella",
+          "words": 6876,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/fuoco-alla-paglia.txt",
+          "title": "Fuoco alla paglia",
+          "words": 3130,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-fedelta-del-cane.txt",
+          "title": "La fedeltà del cane",
+          "words": 3293,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/tutto-per-bene.txt",
+          "title": "Tutto per bene",
+          "words": 6096,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-buonanima.txt",
+          "title": "La buon'anima",
+          "words": 2850,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/senza-malizia.txt",
+          "title": "Senza malizia",
+          "words": 3957,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-dovere-del-medico.txt",
+          "title": "Il dovere del medico",
+          "words": 8220,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/pari.txt",
+          "title": "Pari",
+          "words": 3031,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/luscita-del-vedovo.txt",
+          "title": "L'uscita del vedovo",
+          "words": 4145,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/distrazione.txt",
+          "title": "Distrazione",
+          "words": 1551,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-rallegrata.txt",
+          "title": "La rallegrata",
+          "words": 2283,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/canta-lepistola.txt",
+          "title": "Canta l'epistola",
+          "words": 2377,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/sole-e-ombra.txt",
+          "title": "Sole e ombra",
+          "words": 4269,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lavemaria-di-bobbio.txt",
+          "title": "L'avemaria di Bobbio",
+          "words": 2310,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/limbecille.txt",
+          "title": "L'imbecille",
+          "words": 2595,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/sua-maesta.txt",
+          "title": "Sua maestà",
+          "words": 4481,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/i-tre-pensieri-della-sbiobbina.txt",
+          "title": "I tre pensieri della sbiobbina",
+          "words": 1857,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/sopra-e-sotto.txt",
+          "title": "Sopra e sotto",
+          "words": 2247,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/un-goj.txt",
+          "title": "Un «goj»",
+          "words": 2151,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-patente.txt",
+          "title": "La patente",
+          "words": 2606,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/notte.txt",
+          "title": "Notte",
+          "words": 2724,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/o-di-uno-o-di-nessuno.txt",
+          "title": "O di uno o di nessuno",
+          "words": 7027,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/nenia.txt",
+          "title": "Nenia",
+          "words": 914,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/nene-e-nini.txt",
+          "title": "Nené e Niní",
+          "words": 2720,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/requiem-aeternam-dona-eis-domine.txt",
+          "title": "«Requiem aeternam dona eis, Domine!»",
+          "words": 2714,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/luomo-solo.txt",
+          "title": "L'uomo solo",
+          "words": 2649,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-cassa-riposta.txt",
+          "title": "La cassa riposta",
+          "words": 3507,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-treno-ha-fischiato.txt",
+          "title": "Il treno ha fischiato",
+          "words": 2097,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/zia-michelina.txt",
+          "title": "Zia Michelina",
+          "words": 3244,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-professor-terremoto.txt",
+          "title": "Il professor Terremoto",
+          "words": 2631,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-veste-lunga.txt",
+          "title": "La veste lunga",
+          "words": 4340,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/i-nostri-ricordi.txt",
+          "title": "I nostri ricordi",
+          "words": 2642,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/di-guardia.txt",
+          "title": "Di guardia",
+          "words": 3292,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/dono-della-vergine-maria.txt",
+          "title": "Dono della Vergine Maria",
+          "words": 3584,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-verita.txt",
+          "title": "La verità",
+          "words": 2627,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/volare.txt",
+          "title": "Volare",
+          "words": 3467,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-coppo.txt",
+          "title": "Il coppo",
+          "words": 2376,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-trappola.txt",
+          "title": "La trappola",
+          "words": 2378,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/notizie-del-mondo.txt",
+          "title": "Notizie del mondo",
+          "words": 9339,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-tragedia-dun-personaggio.txt",
+          "title": "La tragedia d’un personaggio",
+          "words": 2405,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-mosca.txt",
+          "title": "La mosca",
+          "words": 2884,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/leresia-catara.txt",
+          "title": "L'eresia catara",
+          "words": 3074,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/le-sorprese-della-scienza.txt",
+          "title": "Le sorprese della scienza",
+          "words": 4461,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/le-medaglie.txt",
+          "title": "Le medaglie",
+          "words": 6953,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-madonnina.txt",
+          "title": "La Madonnina",
+          "words": 2733,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-berretta-di-padova.txt",
+          "title": "La berretta di Padova",
+          "words": 2599,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lo-scaldino.txt",
+          "title": "Lo scaldino",
+          "words": 3039,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lontano.txt",
+          "title": "Lontano",
+          "words": 14868,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-fede.txt",
+          "title": "La fede",
+          "words": 2537,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/con-altri-occhi.txt",
+          "title": "Con altri occhi",
+          "words": 2752,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/tra-due-ombre.txt",
+          "title": "Tra due ombre",
+          "words": 3170,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/niente.txt",
+          "title": "Niente",
+          "words": 3925,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/mondo-di-carta.txt",
+          "title": "Mondo di carta",
+          "words": 2881,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-sonno-del-vecchio.txt",
+          "title": "Il sonno del vecchio",
+          "words": 2624,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-distruzione-delluomo.txt",
+          "title": "La distruzione dell’uomo",
+          "words": 3963,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/in-silenzio.txt",
+          "title": "In silenzio",
+          "words": 7374,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/laltro-figlio.txt",
+          "title": "L'altro figlio",
+          "words": 6715,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-morte-addosso.txt",
+          "title": "La morte addosso",
+          "words": 2466,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/va-bene.txt",
+          "title": "Va bene",
+          "words": 8049,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-giardinetto-lassu.txt",
+          "title": "Il giardinetto lassù",
+          "words": 2802,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-maschera-dimenticata.txt",
+          "title": "La maschera dimenticata",
+          "words": 2484,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-balia.txt",
+          "title": "La balia",
+          "words": 8581,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-corvo-di-mizzaro.txt",
+          "title": "Il corvo di Mìzzaro",
+          "words": 1495,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-veglia.txt",
+          "title": "La veglia",
+          "words": 5816,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lo-spirito-maligno.txt",
+          "title": "Lo spirito maligno",
+          "words": 2795,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/alla-zappa.txt",
+          "title": "Alla zappa",
+          "words": 2699,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/una-voce.txt",
+          "title": "Una voce",
+          "words": 4289,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/pena-di-vivere-cosi.txt",
+          "title": "Pena di vivere così",
+          "words": 17617,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/tutte-tre.txt",
+          "title": "Tutt’e tre",
+          "words": 2896,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lombra-del-rimorso.txt",
+          "title": "L'ombra del rimorso",
+          "words": 4404,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-bottone-della-palandrana.txt",
+          "title": "Il bottone della palandrana",
+          "words": 2736,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/marsina-stretta.txt",
+          "title": "Marsina stretta",
+          "words": 4643,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-marito-di-mia-moglie.txt",
+          "title": "Il marito di mia moglie",
+          "words": 2051,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-maestrina-boccarme.txt",
+          "title": "La maestrina Boccarmè",
+          "words": 5375,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/acqua-e-li.txt",
+          "title": "Acqua e lì",
+          "words": 2205,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/come-gemelle.txt",
+          "title": "Come gemelle",
+          "words": 2075,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/filo-daria.txt",
+          "title": "Filo d’aria",
+          "words": 2461,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/un-matrimonio-ideale.txt",
+          "title": "Un matrimonio ideale",
+          "words": 2483,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/ritorno.txt",
+          "title": "Ritorno",
+          "words": 2044,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/tu-ridi.txt",
+          "title": "Tu ridi",
+          "words": 2119,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/un-po-di-vino.txt",
+          "title": "Un po’ di vino",
+          "words": 1732,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-liberazione-del-re.txt",
+          "title": "La liberazione del re",
+          "words": 3071,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/i-due-compari.txt",
+          "title": "I due compari",
+          "words": 1997,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/dal-naso-al-cielo.txt",
+          "title": "Dal naso al cielo",
+          "words": 3866,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/fuga.txt",
+          "title": "Fuga",
+          "words": 1771,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/certi-obblighi.txt",
+          "title": "Certi obblighi",
+          "words": 2751,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/ciaula-scopre-la-luna.txt",
+          "title": "Ciàula scopre la Luna",
+          "words": 2406,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/chi-la-paga.txt",
+          "title": "Chi la paga",
+          "words": 2963,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/benedizione.txt",
+          "title": "Benedizione",
+          "words": 3278,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/male-di-luna.txt",
+          "title": "Male di luna",
+          "words": 2924,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-figlio-cambiato.txt",
+          "title": "Il figlio cambiato",
+          "words": 1592,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lo-storno-e-langelo-centuno.txt",
+          "title": "Lo storno e l'Angelo Centuno",
+          "words": 3164,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/superior-stabat-lupus.txt",
+          "title": "Superior stabat lupus",
+          "words": 5286,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/nel-dubbio.txt",
+          "title": "Nel dubbio",
+          "words": 2542,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-corona.txt",
+          "title": "La corona",
+          "words": 3500,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/ieri-e-oggi.txt",
+          "title": "Ieri e oggi",
+          "words": 2932,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/nel-gorgo.txt",
+          "title": "Nel gorgo",
+          "words": 3538,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/musica-vecchia.txt",
+          "title": "Musica vecchia",
+          "words": 3994,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/donna-mimma.txt",
+          "title": "Donna Mimma",
+          "words": 8162,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/labito-nuovo.txt",
+          "title": "L'abito nuovo",
+          "words": 2177,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-capretto-nero.txt",
+          "title": "Il capretto nero",
+          "words": 2398,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/sedile-sotto-un-vecchio-cipresso.txt",
+          "title": "Sedile sotto un vecchio cipresso",
+          "words": 2048,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-gatto-un-cardellino-e-le-stelle.txt",
+          "title": "Il gatto, un cardellino e le stelle",
+          "words": 2028,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-vendetta-del-cane.txt",
+          "title": "La vendetta del cane",
+          "words": 3233,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/rondone-e-rondinella.txt",
+          "title": "Rondone e Rondinella",
+          "words": 1984,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/quando-si-comprende.txt",
+          "title": "Quando si comprende",
+          "words": 1851,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/un-cavallo-nella-luna.txt",
+          "title": "Un cavallo nella luna",
+          "words": 1994,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/resti-mortali.txt",
+          "title": "Resti mortali",
+          "words": 2023,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/paura-desser-felice.txt",
+          "title": "Paura d’esser felice",
+          "words": 2567,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/visitare-glinfermi.txt",
+          "title": "Visitare gl'infermi",
+          "words": 7526,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/i-pensionati-della-memoria.txt",
+          "title": "I pensionati della memoria",
+          "words": 1770,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-vecchio-dio.txt",
+          "title": "Il vecchio Dio",
+          "words": 1665,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/tanino-e-tanotto.txt",
+          "title": "Tanino e Tanotto",
+          "words": 3362,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/al-valor-civile.txt",
+          "title": "Al valor civile",
+          "words": 2204,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-disdetta-di-pitagora.txt",
+          "title": "La disdetta di Pitagora",
+          "words": 3007,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/quandero-matto.txt",
+          "title": "Quand'ero matto....",
+          "words": 5909,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/concorso-per-referendario-al-consiglio-di-stato.txt",
+          "title": "Concorso per referendario al Consiglio di Stato",
+          "words": 5604,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/in-corpore-vili.txt",
+          "title": "In corpore vili",
+          "words": 2164,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/le-tre-carissime.txt",
+          "title": "Le tre carissime",
+          "words": 2554,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-vitalizio.txt",
+          "title": "Il vitalizio",
+          "words": 11453,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/un-invito-a-tavola.txt",
+          "title": "Un invito a tavola",
+          "words": 3223,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-levata-del-sole.txt",
+          "title": "La levata del sole",
+          "words": 2741,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lumie-di-sicilia.txt",
+          "title": "Lumìe di Sicilia",
+          "words": 4090,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-giara.txt",
+          "title": "La giara",
+          "words": 3204,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-cattura.txt",
+          "title": "La cattura",
+          "words": 5555,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/guardando-una-stampa.txt",
+          "title": "Guardando una stampa",
+          "words": 4654,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-paura-del-sonno.txt",
+          "title": "La paura del sonno",
+          "words": 4516,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-lega-disciolta.txt",
+          "title": "La lega disciolta",
+          "words": 3033,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-morta-e-la-viva.txt",
+          "title": "La morta e la viva",
+          "words": 3305,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/unaltra-allodola.txt",
+          "title": "Un’altra allodola",
+          "words": 1278,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/richiamo-allobbligo.txt",
+          "title": "Richiamo all'obbligo",
+          "words": 3552,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/pensaci-giacomino.txt",
+          "title": "Pensaci, Giacomino!",
+          "words": 3221,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/non-e-una-cosa-seria.txt",
+          "title": "Non è una cosa seria",
+          "words": 2248,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/tirocinio.txt",
+          "title": "Tirocinio",
+          "words": 2492,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lillustre-estinto.txt",
+          "title": "L'illustre estinto",
+          "words": 4771,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-guardaroba-delleloquenza.txt",
+          "title": "Il Guardaroba dell'eloquenza",
+          "words": 7095,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/pallottoline.txt",
+          "title": "Pallottoline!",
+          "words": 2914,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/due-letti-a-due.txt",
+          "title": "Due letti a due",
+          "words": 3577,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-viaggio.txt",
+          "title": "Il viaggio",
+          "words": 5408,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-libretto-rosso.txt",
+          "title": "Il libretto rosso",
+          "words": 2561,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-mano-del-malato-povero.txt",
+          "title": "La mano del malato povero",
+          "words": 2586,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/puberta.txt",
+          "title": "Pubertà",
+          "words": 1829,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/gioventu.txt",
+          "title": "Gioventù",
+          "words": 3595,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/ignare.txt",
+          "title": "Ignare",
+          "words": 3801,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lombrello.txt",
+          "title": "L'ombrello",
+          "words": 3750,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/zafferanetta.txt",
+          "title": "Zafferanetta",
+          "words": 3041,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/felicita.txt",
+          "title": "Felicità",
+          "words": 2947,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/spunta-un-giorno.txt",
+          "title": "Spunta un giorno",
+          "words": 1619,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/vexilla-regis.txt",
+          "title": "«Vexilla Regis...»",
+          "words": 11569,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/luccello-impagliato.txt",
+          "title": "L'uccello impagliato",
+          "words": 2940,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/leonora-addio.txt",
+          "title": "Leonora, addio!",
+          "words": 2787,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-lume-dellaltra-casa.txt",
+          "title": "Il lume dell'altra casa",
+          "words": 2634,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/leviamoci-questo-pensiero.txt",
+          "title": "Leviamoci questo pensiero",
+          "words": 3200,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/candelora.txt",
+          "title": "Candelora",
+          "words": 2557,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-signore-della-nave.txt",
+          "title": "Il Signore della Nave",
+          "words": 2862,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-camera-in-attesa.txt",
+          "title": "La camera in attesa",
+          "words": 3307,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/romolo.txt",
+          "title": "Romolo",
+          "words": 2334,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-rosa.txt",
+          "title": "La rosa",
+          "words": 6373,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/da-se.txt",
+          "title": "Da sé",
+          "words": 2332,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-realta-del-sogno.txt",
+          "title": "La realtà del sogno",
+          "words": 2803,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/piuma.txt",
+          "title": "Piuma",
+          "words": 3332,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/un-ritratto.txt",
+          "title": "Un ritratto",
+          "words": 2490,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/zuccarello-distinto-melodista.txt",
+          "title": "Zuccarello distinto melodista",
+          "words": 2986,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/servitu.txt",
+          "title": "Servitú",
+          "words": 2642,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/ho-tante-cose-da-dirvi.txt",
+          "title": "Ho tante cose da dirvi...",
+          "words": 2290,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/mentre-il-cuore-soffriva.txt",
+          "title": "Mentre il cuore soffriva",
+          "words": 2891,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-carriola.txt",
+          "title": "La carriola",
+          "words": 2662,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/nellalbergo-e-morto-un-tale.txt",
+          "title": "Nell’albergo è morto un tale",
+          "words": 2580,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/berecche-e-la-guerra.txt",
+          "title": "Berecche e la guerra",
+          "words": 14242,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/uno-di-piu.txt",
+          "title": "Uno di piú",
+          "words": 3036,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/soffio.txt",
+          "title": "Soffio",
+          "words": 4561,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/unidea.txt",
+          "title": "Un'idea",
+          "words": 1523,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/lucilla.txt",
+          "title": "Lucilla",
+          "words": 1805,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/i-piedi-sullerba.txt",
+          "title": "I piedi sull'erba",
+          "words": 1814,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/cinci.txt",
+          "title": "Cinci",
+          "words": 2718,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/di-sera-un-geranio.txt",
+          "title": "Di sera, un geranio",
+          "words": 920,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/effetti-dun-sogno-interrotto.txt",
+          "title": "Effetti d'un sogno interrotto",
+          "words": 1672,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/ce-qualcuno-che-ride.txt",
+          "title": "C'è qualcuno che ride",
+          "words": 1906,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/visita.txt",
+          "title": "Visita",
+          "words": 1721,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/vittoria-delle-formiche.txt",
+          "title": "Vittoria delle formiche",
+          "words": 1927,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/quando-se-capito-il-giuoco.txt",
+          "title": "Quando s'è capito il giuoco",
+          "words": 2753,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/padron-dio.txt",
+          "title": "Padron Dio",
+          "words": 2275,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-prova.txt",
+          "title": "La prova",
+          "words": 1471,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-casa-dellagonia.txt",
+          "title": "La casa dell'agonia",
+          "words": 1438,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-buon-cuore.txt",
+          "title": "Il buon cuore",
+          "words": 1717,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-tartaruga.txt",
+          "title": "La tartaruga",
+          "words": 2520,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/fortuna-desser-cavallo.txt",
+          "title": "Fortuna d'esser cavallo",
+          "words": 1818,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/una-sfida.txt",
+          "title": "Una sfida",
+          "words": 1523,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/il-chiodo.txt",
+          "title": "Il chiodo",
+          "words": 1819,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/la-signora-frola-e-il-signor-ponza-suo-genero.txt",
+          "title": "La signora Frola e il signor Ponza, suo genero",
+          "words": 3044,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "proofread_75"
+          ]
+        },
+        {
+          "file": "pirandello-novelle-per-un-anno/una-giornata.txt",
+          "title": "Una giornata",
+          "words": 1998,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "us_after_1930",
+            "proofread_75"
+          ]
+        }
+      ]
+    },
+    {
+      "dir": "verga-vita-dei-campi",
+      "author": "Giovanni Verga",
+      "work": "Vita dei campi",
+      "stories": [
+        {
+          "file": "verga-vita-dei-campi/fantasticheria.txt",
+          "title": "Fantasticheria",
+          "words": 2456,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/jeli-il-pastore.txt",
+          "title": "Jeli il pastore",
+          "words": 11474,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/rosso-malpelo.txt",
+          "title": "Rosso Malpelo",
+          "words": 5581,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/cavalleria-rusticana.txt",
+          "title": "Cavalleria rusticana",
+          "words": 1945,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/la-lupa.txt",
+          "title": "La Lupa",
+          "words": 1498,
+          "status": "translated",
+          "batch": "pilot",
+          "level": "A1",
+          "story": [
+            "la-lupa-parte-prima",
+            "la-lupa-parte-seconda"
+          ],
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/lamante-di-gramigna.txt",
+          "title": "L'amante di Gramigna",
+          "words": 2618,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/guerra-di-santi.txt",
+          "title": "Guerra di santi",
+          "words": 2923,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/pentolaccia.txt",
+          "title": "Pentolaccia",
+          "words": 1788,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-vita-dei-campi/il-come-il-quando-ed-il-perche.txt",
+          "title": "Il come, il quando, ed il perché",
+          "words": 8226,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "dir": "verga-novelle-rusticane",
+      "author": "Giovanni Verga",
+      "work": "Novelle rusticane",
+      "stories": [
+        {
+          "file": "verga-novelle-rusticane/il-reverendo.txt",
+          "title": "Il Reverendo",
+          "words": 3001,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/cose-il-re.txt",
+          "title": "Cos'è il re",
+          "words": 2379,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/don-licciu-papa.txt",
+          "title": "Don Licciu papa",
+          "words": 2109,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/il-mistero.txt",
+          "title": "Il mistero",
+          "words": 2318,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/malaria.txt",
+          "title": "Malaria",
+          "words": 2640,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/gli-orfani.txt",
+          "title": "Gli orfani",
+          "words": 2156,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/la-roba.txt",
+          "title": "La roba",
+          "words": 2195,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/storia-dellasino-di-s-giuseppe.txt",
+          "title": "Storia dell'asino di S. Giuseppe",
+          "words": 4124,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/pane-nero.txt",
+          "title": "Pane nero",
+          "words": 9908,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/i-galantuomini.txt",
+          "title": "I galantuomini",
+          "words": 2493,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/liberta.txt",
+          "title": "Libertà",
+          "words": 2352,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "verga-novelle-rusticane/di-la-del-mare.txt",
+          "title": "Di là del mare",
+          "words": 2888,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "dir": "de-amicis-cuore",
+      "author": "Edmondo De Amicis",
+      "work": "Cuore",
+      "stories": [
+        {
+          "file": "de-amicis-cuore/prefazione.txt",
+          "title": "Prefazione",
+          "words": 150,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-primo-giorno-di-scuola.txt",
+          "title": "Il primo giorno di scuola",
+          "words": 543,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-nostro-maestro.txt",
+          "title": "Il nostro maestro",
+          "words": 437,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/una-disgrazia.txt",
+          "title": "Una disgrazia",
+          "words": 455,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-ragazzo-calabrese.txt",
+          "title": "Il ragazzo calabrese",
+          "words": 481,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-miei-compagni.txt",
+          "title": "I miei compagni",
+          "words": 523,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/un-tratto-generoso.txt",
+          "title": "Un tratto generoso",
+          "words": 434,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-mia-maestra-di-prima-superiore.txt",
+          "title": "La mia maestra di prima superiore",
+          "words": 507,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/in-una-soffitta.txt",
+          "title": "In una soffitta",
+          "words": 461,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-scuola.txt",
+          "title": "La scuola",
+          "words": 411,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-piccolo-patriotta-padovano.txt",
+          "title": "Il piccolo patriotta padovano",
+          "words": 695,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lo-spazzacamino.txt",
+          "title": "Lo spazzacamino",
+          "words": 521,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-giorno-dei-morti.txt",
+          "title": "Il giorno dei morti",
+          "words": 333,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-mio-amico-garrone.txt",
+          "title": "Il mio amico Garrone",
+          "words": 486,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-carbonaio-e-il-signore.txt",
+          "title": "Il carbonaio e il signore",
+          "words": 524,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-maestra-di-mio-fratello.txt",
+          "title": "La maestra di mio fratello",
+          "words": 596,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/mia-madre.txt",
+          "title": "Mia madre",
+          "words": 412,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-mio-compagno-coretti.txt",
+          "title": "Il mio compagno Coretti",
+          "words": 1188,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-direttore.txt",
+          "title": "Il Direttore",
+          "words": 636,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-soldati.txt",
+          "title": "I soldati",
+          "words": 526,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-protettore-di-nelli.txt",
+          "title": "Il protettore di Nelli",
+          "words": 540,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-primo-della-classe.txt",
+          "title": "Il primo della classe",
+          "words": 452,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-piccola-vedetta-lombarda.txt",
+          "title": "La piccola vedetta lombarda",
+          "words": 1400,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-poveri.txt",
+          "title": "I poveri",
+          "words": 434,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-trafficante.txt",
+          "title": "Il trafficante",
+          "words": 495,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/vanita.txt",
+          "title": "Vanità",
+          "words": 506,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-prima-nevicata.txt",
+          "title": "La prima nevicata",
+          "words": 447,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-muratorino.txt",
+          "title": "Il muratorino",
+          "words": 527,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/una-palla-di-neve.txt",
+          "title": "Una palla di neve",
+          "words": 643,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/le-maestre.txt",
+          "title": "Le maestre",
+          "words": 470,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/in-casa-del-ferito.txt",
+          "title": "In casa del ferito",
+          "words": 499,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-piccolo-scrivano-fiorentino.txt",
+          "title": "Il piccolo scrivano fiorentino",
+          "words": 2440,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-volonta.txt",
+          "title": "La volontà",
+          "words": 473,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/gratitudine.txt",
+          "title": "Gratitudine",
+          "words": 454,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-maestro-supplente.txt",
+          "title": "Il maestro supplente",
+          "words": 488,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-libreria-di-stardi.txt",
+          "title": "La libreria di Stardi",
+          "words": 496,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-figliuolo-del-fabbro-ferraio.txt",
+          "title": "Il figliuolo del fabbro ferraio",
+          "words": 594,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/una-bella-visita.txt",
+          "title": "Una bella visita",
+          "words": 471,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-funerali-di-vittorio-emanuele.txt",
+          "title": "I funerali di Vittorio Emanuele",
+          "words": 449,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/franti-cacciato-dalla-scuola.txt",
+          "title": "Franti, cacciato dalla scuola",
+          "words": 558,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-tamburino-sardo.txt",
+          "title": "Il tamburino sardo",
+          "words": 2395,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lamor-di-patria.txt",
+          "title": "L'amor di patria",
+          "words": 455,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/invidia.txt",
+          "title": "Invidia",
+          "words": 502,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-madre-di-franti.txt",
+          "title": "La madre di Franti",
+          "words": 443,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/speranza.txt",
+          "title": "Speranza",
+          "words": 440,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/una-medaglia-ben-data.txt",
+          "title": "Una medaglia ben data",
+          "words": 626,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/buoni-propositi.txt",
+          "title": "Buoni propositi",
+          "words": 438,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-vaporino.txt",
+          "title": "Il vaporino",
+          "words": 619,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/superbia.txt",
+          "title": "Superbia",
+          "words": 486,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-feriti-del-lavoro.txt",
+          "title": "I feriti del lavoro",
+          "words": 496,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-prigioniero.txt",
+          "title": "Il prigioniero",
+          "words": 1096,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/linfermiere-di-tata.txt",
+          "title": "L'infermiere di Tata",
+          "words": 2620,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lofficina.txt",
+          "title": "L'officina",
+          "words": 649,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-piccolo-pagliaccio.txt",
+          "title": "Il piccolo pagliaccio",
+          "words": 1165,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lultimo-giorno-di-carnevale.txt",
+          "title": "L'ultimo giorno di carnevale",
+          "words": 729,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-ragazzi-ciechi.txt",
+          "title": "I ragazzi ciechi",
+          "words": 1948,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-maestro-malato.txt",
+          "title": "Il maestro malato",
+          "words": 557,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-strada.txt",
+          "title": "La strada",
+          "words": 455,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/le-scuole-serali.txt",
+          "title": "Le scuole serali",
+          "words": 630,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-lotta.txt",
+          "title": "La lotta",
+          "words": 503,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-parenti-dei-ragazzi.txt",
+          "title": "I parenti dei ragazzi",
+          "words": 474,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-numero-78.txt",
+          "title": "Il numero 78",
+          "words": 631,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/un-piccolo-morto.txt",
+          "title": "Un piccolo morto",
+          "words": 457,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-vigilia-del-14-marzo.txt",
+          "title": "La vigilia del 14 marzo",
+          "words": 456,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-distribuzione-dei-premi.txt",
+          "title": "La distribuzione dei premi",
+          "words": 1592,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/litigio.txt",
+          "title": "Litigio",
+          "words": 557,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/mia-sorella.txt",
+          "title": "Mia sorella",
+          "words": 391,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/sangue-romagnolo.txt",
+          "title": "Sangue romagnolo",
+          "words": 2078,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-muratorino-moribondo.txt",
+          "title": "Il muratorino moribondo",
+          "words": 654,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-conte-cavour.txt",
+          "title": "Il conte Cavour",
+          "words": 554,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/primavera.txt",
+          "title": "Primavera",
+          "words": 409,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/re-umberto.txt",
+          "title": "Re Umberto",
+          "words": 1432,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lasilo-infantile.txt",
+          "title": "L'asilo infantile",
+          "words": 1154,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/alla-ginnastica.txt",
+          "title": "Alla ginnastica",
+          "words": 785,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/il-maestro-di-mio-padre.txt",
+          "title": "Il maestro di mio padre",
+          "words": 3124,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/convalescenza.txt",
+          "title": "Convalescenza",
+          "words": 540,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/gli-amici-operai.txt",
+          "title": "Gli amici operai",
+          "words": 438,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-madre-di-garrone.txt",
+          "title": "La madre di Garrone",
+          "words": 466,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/giuseppe-mazzini.txt",
+          "title": "Giuseppe Mazzini",
+          "words": 561,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/valor-civile.txt",
+          "title": "Valor civile",
+          "words": 1407,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/i-bambini-rachitici.txt",
+          "title": "I bambini rachitici",
+          "words": 570,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/sacrificio.txt",
+          "title": "Sacrificio",
+          "words": 590,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lincendio.txt",
+          "title": "L'incendio",
+          "words": 1020,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/dagli-appennini-alle-ande.txt",
+          "title": "Dagli Appennini alle Ande",
+          "words": 10153,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/estate.txt",
+          "title": "Estate",
+          "words": 506,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/poesia.txt",
+          "title": "Poesia",
+          "words": 497,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-sordomuta.txt",
+          "title": "La sordomuta",
+          "words": 2327,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/garibaldi.txt",
+          "title": "Garibaldi",
+          "words": 409,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lesercito.txt",
+          "title": "L'esercito",
+          "words": 526,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/italia.txt",
+          "title": "Italia",
+          "words": 358,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/32-gradi.txt",
+          "title": "32 gradi",
+          "words": 604,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/mio-padre.txt",
+          "title": "Mio padre",
+          "words": 482,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/in-campagna.txt",
+          "title": "In campagna",
+          "words": 1001,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-distribuzione-dei-premi-agli-operai.txt",
+          "title": "La distribuzione dei premi agli operai",
+          "words": 740,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/la-mia-maestra-morta.txt",
+          "title": "La mia maestra morta",
+          "words": 687,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/grazie.txt",
+          "title": "Grazie",
+          "words": 419,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/naufragio.txt",
+          "title": "Naufragio",
+          "words": 1833,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lultima-pagina-di-mia-madre.txt",
+          "title": "L'ultima pagina di mia madre",
+          "words": 408,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/gli-esami.txt",
+          "title": "Gli esami",
+          "words": 598,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/lultimo-esame.txt",
+          "title": "L'ultimo esame",
+          "words": 672,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "de-amicis-cuore/addio.txt",
+          "title": "Addio",
+          "words": 823,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "dir": "deledda-chiaroscuro",
+      "author": "Grazia Deledda",
+      "work": "Chiaroscuro",
+      "stories": [
+        {
+          "file": "deledda-chiaroscuro/chiaroscuro.txt",
+          "title": "Chiaroscuro",
+          "words": 2698,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/le-tredici-uova.txt",
+          "title": "Le tredici uova",
+          "words": 2799,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/un-grido-nella-notte.txt",
+          "title": "Un grido nella notte",
+          "words": 1884,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/il-cinghialetto.txt",
+          "title": "Il cinghialetto",
+          "words": 2273,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/la-porta-aperta.txt",
+          "title": "La porta aperta",
+          "words": 3153,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/la-porta-chiusa.txt",
+          "title": "La porta chiusa",
+          "words": 2550,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/il-natale-del-consigliere.txt",
+          "title": "Il Natale del Consigliere",
+          "words": 3686,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/padrona-e-servi.txt",
+          "title": "Padrona e servi",
+          "words": 3429,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/le-scarpe.txt",
+          "title": "Le scarpe",
+          "words": 2098,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/al-servizio-del-re.txt",
+          "title": "Al servizio del Re",
+          "words": 1984,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/la-scomunica.txt",
+          "title": "La scomunica",
+          "words": 2899,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/luomo-nuovo.txt",
+          "title": "L'uomo nuovo",
+          "words": 3005,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/lasciare-o-prendere.txt",
+          "title": "Lasciare o prendere?",
+          "words": 2841,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/la-volpe.txt",
+          "title": "La volpe",
+          "words": 4190,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/la-cerbiatta.txt",
+          "title": "La cerbiatta",
+          "words": 2076,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/la-festa-del-cristo.txt",
+          "title": "La festa del Cristo",
+          "words": 4256,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/un-po-a-tutti.txt",
+          "title": "Un po' a tutti",
+          "words": 2625,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/libeccio.txt",
+          "title": "Libeccio",
+          "words": 1721,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/la-moglie.txt",
+          "title": "La moglie",
+          "words": 1172,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "deledda-chiaroscuro/i-tre-fratelli.txt",
+          "title": "I tre fratelli",
+          "words": 2349,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/lultima.txt",
+          "title": "L'ultima",
+          "words": 2264,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "footnotes_removed"
+          ]
+        },
+        {
+          "file": "deledda-chiaroscuro/la-vigna-nuova.txt",
+          "title": "La vigna nuova",
+          "words": 1100,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "dir": "tozzi-giovani",
+      "author": "Federigo Tozzi",
+      "work": "Giovani",
+      "stories": [
+        {
+          "file": "tozzi-giovani/pigionali.txt",
+          "title": "Pigionali",
+          "words": 2110,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/unosteria.txt",
+          "title": "Un'osteria",
+          "words": 2441,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/pittori.txt",
+          "title": "Pittori",
+          "words": 3705,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/la-casa-venduta.txt",
+          "title": "La casa venduta",
+          "words": 2235,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/il-crocifisso.txt",
+          "title": "Il Crocifisso",
+          "words": 1736,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/miseria.txt",
+          "title": "Miseria",
+          "words": 1869,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/un-giovane.txt",
+          "title": "Un giovane",
+          "words": 1739,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/una-recita-cinematografica.txt",
+          "title": "Una recita cinematografica",
+          "words": 2672,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/la-matta.txt",
+          "title": "La Matta",
+          "words": 1687,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/una-figliuola.txt",
+          "title": "Una figliuola",
+          "words": 2247,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/un-amico.txt",
+          "title": "Un amico",
+          "words": 1850,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/il-morto-in-forno.txt",
+          "title": "Il morto in forno",
+          "words": 1991,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/vita.txt",
+          "title": "Vita",
+          "words": 2061,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/creature-vili.txt",
+          "title": "Creature vili",
+          "words": 2300,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/unamante.txt",
+          "title": "Un'amante",
+          "words": 1700,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/mia-madre.txt",
+          "title": "Mia madre",
+          "words": 1962,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/i-nemici.txt",
+          "title": "I nemici",
+          "words": 1912,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/i-butteri-di-maccarese.txt",
+          "title": "I butteri di Maccarese",
+          "words": 2640,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/marito-e-moglie.txt",
+          "title": "Marito e moglie",
+          "words": 1779,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/lombra-della-giovinezza.txt",
+          "title": "L'ombra della giovinezza",
+          "words": 6428,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "tozzi-giovani/una-sbornia.txt",
+          "title": "Una sbornia",
+          "words": 2105,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "dir": "svevo-una-burla-riuscita",
+      "author": "Italo Svevo",
+      "work": "Una burla riuscita",
+      "stories": [
+        {
+          "file": "svevo-una-burla-riuscita/una-burla-riuscita.txt",
+          "title": "Una burla riuscita",
+          "words": 20782,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "dir": "dannunzio-novelle-della-pescara",
+      "author": "Gabriele D'Annunzio",
+      "work": "Novelle della Pescara",
+      "stories": [
+        {
+          "file": "dannunzio-novelle-della-pescara/la-contessa-damalfi.txt",
+          "title": "La contessa d'Amalfi",
+          "words": 7954,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "modern_edition"
+          ]
+        },
+        {
+          "file": "dannunzio-novelle-della-pescara/la-vergine-anna.txt",
+          "title": "La vergine Anna",
+          "words": 14141,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "modern_edition"
+          ]
+        },
+        {
+          "file": "dannunzio-novelle-della-pescara/la-morte-del-duca-dofena.txt",
+          "title": "La morte del duca d'Ofena",
+          "words": 3368,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "modern_edition"
+          ]
+        },
+        {
+          "file": "dannunzio-novelle-della-pescara/la-vergine-orsola.txt",
+          "title": "La vergine Orsola",
+          "words": 15358,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "modern_edition"
+          ]
+        },
+        {
+          "file": "dannunzio-novelle-della-pescara/il-traghettatore.txt",
+          "title": "Il traghettatore",
+          "words": 5387,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "modern_edition"
+          ]
+        },
+        {
+          "file": "dannunzio-novelle-della-pescara/la-veglia-funebre.txt",
+          "title": "La veglia funebre",
+          "words": 2514,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": [
+            "modern_edition"
+          ]
+        }
+      ]
+    },
+    {
+      "dir": "di-giacomo-novelle-napolitane",
+      "author": "Salvatore Di Giacomo",
+      "work": "Novelle napolitane",
+      "stories": [
+        {
+          "file": "di-giacomo-novelle-napolitane/il-menuetto.txt",
+          "title": "Il menuetto",
+          "words": 1622,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/gabriele.txt",
+          "title": "Gabriele",
+          "words": 2122,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/scirocco.txt",
+          "title": "Scirocco",
+          "words": 2344,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/gli-ubriachi.txt",
+          "title": "Gli ubriachi",
+          "words": 2203,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/sfregio.txt",
+          "title": "Sfregio",
+          "words": 2228,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/per-rinaldo.txt",
+          "title": "Per Rinaldo",
+          "words": 2682,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/in-guardina.txt",
+          "title": "In guardina",
+          "words": 2088,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/ah-non-credea-mirarti.txt",
+          "title": "Ah, non credea mirarti...",
+          "words": 3722,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/riconciliazione.txt",
+          "title": "Riconciliazione",
+          "words": 3492,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/santanna.txt",
+          "title": "Sant'Anna",
+          "words": 2809,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/la-taglia.txt",
+          "title": "La Taglia",
+          "words": 1749,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/bambini.txt",
+          "title": "Bambini",
+          "words": 3135,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/vulite-o-vasillo.txt",
+          "title": "Vulite 'o vasillo?...",
+          "words": 2074,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/serafina.txt",
+          "title": "Serafina",
+          "words": 893,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/labbandonato.txt",
+          "title": "L'abbandonato",
+          "words": 1839,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/gli-amici.txt",
+          "title": "Gli amici",
+          "words": 1676,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/fortunata-la-fiorista.txt",
+          "title": "Fortunata la fiorista",
+          "words": 1316,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/lamico-richter.txt",
+          "title": "L'amico Richter",
+          "words": 1924,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/senza-vederlo.txt",
+          "title": "Senza vederlo",
+          "words": 2294,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/la-regina-di-mezzocannone.txt",
+          "title": "La regina di Mezzocannone",
+          "words": 1125,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/limpazzito-per-lacqua.txt",
+          "title": "L'impazzito per l'acqua",
+          "words": 1174,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/notte-della-befana.txt",
+          "title": "Notte della Befana",
+          "words": 1536,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/suor-carmelina.txt",
+          "title": "Suor Carmelina",
+          "words": 1608,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/documenti-umani.txt",
+          "title": "Documenti umani",
+          "words": 983,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/le-bevitrici-di-sangue.txt",
+          "title": "Le bevitrici di sangue",
+          "words": 752,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/alba.txt",
+          "title": "Alba",
+          "words": 813,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/rosa-bellavita.txt",
+          "title": "Rosa Bellavita",
+          "words": 2488,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/nella-notte-serena.txt",
+          "title": "Nella notte serena",
+          "words": 3754,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/la-triste-bottega.txt",
+          "title": "La triste bottega",
+          "words": 3070,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/assunta-spina.txt",
+          "title": "Assunta Spina",
+          "words": 1995,
+          "status": "selected",
+          "batch": "pilot",
+          "level": null,
+          "story": null,
+          "flags": []
+        },
+        {
+          "file": "di-giacomo-novelle-napolitane/il-voto.txt",
+          "title": "Il voto",
+          "words": 3570,
+          "status": "downloaded",
+          "batch": null,
+          "level": null,
+          "story": null,
+          "flags": []
+        }
+      ]
+    }
+  ]
+}
