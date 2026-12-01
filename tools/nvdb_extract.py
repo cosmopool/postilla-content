@@ -9,17 +9,20 @@ for pno,page in enumerate(extract_pages(sys.argv[1])):
         if not isinstance(el, LTTextContainer): continue
         for line in el:
             if not isinstance(line, LTTextLine): continue
-            chars=[c for c in line if isinstance(c,LTChar)]
+            if any(isinstance(c,LTChar) and c.fontname.startswith('Times') for c in line): continue  # legend footer
+            # letter headings share a line with the section's first entry: drop only their chars
+            kept=[c for c in line if not (isinstance(c,LTChar) and (c.size>10.5 or 7<c.size<9))]  # and page numbers (8pt)
+            chars=[c for c in kept if isinstance(c,LTChar)]
             if not chars: continue
             sizes=[c.size for c in chars]
-            if max(sizes)>10.5 or (max(sizes)<8 and min(sizes)>6): continue  # headers, letters, page numbers
+            if max(sizes)<8 and min(sizes)>6: continue  # page numbers
             txt=''.join(c.get_text() for c in chars).strip()
             if re.fullmatch(r'[A-Z]( [A-Z])*',txt): continue
             if pno==0 and not any(9<c.size<10.5 for c in chars): continue
             items=[]
-            for c in line:
+            for c in kept:
                 if isinstance(c,LTChar):
-                    items.append((c.get_text(), c.fontname.split('+')[1].split('-')[1], c.size<6))
+                    items.append((c.get_text(), c.fontname.split('+')[-1].split('-')[-1], c.size<6))
                 else:
                     items.append((' ','Regular',False))
             # trim trailing spaces
@@ -45,12 +48,18 @@ for ch,st,small in stream:
     if not cur: style=st
     cur+=ch
 flush()
+POS_WORDS={'di','terza','prima','seconda','comando'}
 POS=re.compile(r'.*\.$|^e$|^inv\.?$|^[a-z]+\.[a-z.]+$|^sigla$')
 entries=[]; i=0; inpos=False
 while i<len(toks):
     t,st,sup=toks[i]
     if t==',' : i+=1; inpos=False; continue
-    if POS.match(t) or inpos:  # pos continues previous entry
+    # "e" right after a comma is the headword (conjunction, letter), not the "e" of "s.m. e f."
+    head_e = t=='e' and i>0 and toks[i-1][0]==','
+    # a section's first headword follows the last entry with no comma: a word that is not a
+    # class ends the classes
+    pos_word = POS.match(t) or t in POS_WORDS
+    if (POS.match(t) and not head_e) or (inpos and pos_word):  # pos continues previous entry
         entries[-1][3].append(t); i+=1; inpos=True; continue
     # headword: may be multiword until a pos token
     words=[t]; j=i+1

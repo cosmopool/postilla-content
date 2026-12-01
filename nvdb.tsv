@@ -214,7 +214,7 @@ alba	1	s.f.	1
 albanese	1	agg. s.m. e f.	2
 albergo		s.m.	1
 albero	1	s.m.	1
-albicocca		s.f. s.m.inv. agg. inv.	3
+albicocca		s.f. s.m.inv. agg.inv.	3
 album		s.m.inv.	1
 alcol		s.m.	2
 alcuno		agg.indef. pron.indef.m.	1
@@ -258,7 +258,7 @@ alluminio		s.m.	3
 allungare		v.tr. v.intr.	1
 alluvione		s.f.	3
 almeno		avv.	1
-alquanto		agg.indef. pron. indef. avv.	2
+alquanto		agg.indef. pron.indef. avv.	2
 altalena		s.f.	3
 altamente		avv.	2
 altare		s.m.	2
@@ -294,7 +294,7 @@ americano		agg. s.m.	1
 amicizia		s.f.	1
 amico		agg. s.m.	1
 ammaccare		v.tr.	3
-ammalarsi		v.pronom.intr.	2
+ammalarsi		v.pronom. intr.	2
 ammalato		p.pass. agg. s.m.	3
 ammanettare		v.tr.	3
 ammassare		v.tr.	3
@@ -414,7 +414,7 @@ applicazione		s.f.	2
 appoggiare		v.tr. e intr.	1
 appoggio		s.m.	2
 apposito		agg.	2
-apposta		avv. agg. inv.	2
+apposta		avv. agg.inv.	2
 apprendere		v.tr.	2
 apprendimento		s.m.	2
 apprendista		s.m. e f.	3
@@ -547,7 +547,7 @@ associazione		s.f.	1
 assolutamente		avv.	1
 assoluto	1	agg. s.m.	1
 assoluzione		s.f.	3
-assolvere		v.tr.	2
+assolvere		v. tr.	2
 assomigliare		v.intr. e tr.	2
 assorbente		p.pres. agg. s.m.	3
 assorbire		v.tr.	2
@@ -590,7 +590,7 @@ atterrare		v.tr. e intr.	2
 attesa		s.f.	1
 attestare	1	v.tr.	2
 attimo		s.m.	1
-attingere		v.tr. v.intr.	2
+attingere		v. tr. v.intr.	2
 attirare		v.tr.	2
 attivare		v.tr.	2
 attività		s.f.	1
@@ -676,7 +676,8 @@ azione	1	s.f.	1
 azione	2	s.f.	2
 azzardare		v.tr.	2
 azzardo		s.m.	3
-azzurro		s.m. agg. babbo s.m.	1
+azzurro		s.m. agg.	1
+babbo	1	s.m.	2
 baby		s.m. e f.inv. agg.inv.	2
 babydoll		s.m.inv.	3
 bacca	1	s.f.	3
@@ -946,7 +947,8 @@ bussola	1	s.f.	3
 busta		s.f.	2
 bustina		s.f.	3
 busto		s.m.	3
-buttare		v.tr. e intr. cabina s.f.	1
+buttare		v.tr. e intr.	1
+cabina		s.f.	2
 cacao		s.m.inv.	3
 cacca		s.f.	2
 caccia	1	s.f.	1
@@ -1234,7 +1236,7 @@ cestino		s.m.	3
 cesto	1	s.m.	3
 cetriolo		s.m.	3
 chat	2	s.f.inv.	2
-che	1	pron.rel. pron. interr. pron.escl. pron.indef.inv. agg.interr. agg.escl. s.m.inv.	1
+che	1	pron.rel. pron.interr. pron.escl. pron.indef.inv. agg.interr. agg.escl. s.m.inv.	1
 chewingum		s.m.inv.	3
 chi	1	pron.rel. pron.rel.indef. pron.indef. pron.interr.	1
 chiacchiera		s.f.	2
@@ -1303,8 +1305,8 @@ cinghiale		s.m.	3
 cinguettare		v.intr. v.tr.	3
 cinguettio		s.m.	3
 cinico		agg. s.m.	3
-cinquanta		agg. num.card.inv. s.m.inv.	1
-cinque		agg.num.card.inv. s.m.inv. s.f.pl.	1
+cinquanta		agg.num.card.inv. s.m.inv.	1
+cinque		agg.num. card.inv. s.m.inv. s.f.pl.	1
 cinquecento		agg.num.card.inv. s.m.inv. s.f.inv.	2
 cintura		s.f.	2
 cinturino		s.m.	3
@@ -1411,7 +1413,7 @@ colonna		s.f.	1
 colonnello	1	s.m.	2
 colorante		p.pres. agg. s.m.	3
 colorare		v.tr.	2
-colorato		p. pass. agg.	2
+colorato		p.pass. agg.	2
 colore		s.m.	1
 coloro		pron.dimostr.m. e f.pl.	1
 colosso		s.m.	3
@@ -1830,7 +1832,7 @@ culto	1	s.m.	2
 cultura	1	s.f.	1
 culturale		agg.	1
 cumulo		s.m.	3
-cuocere		v.tr. e intr.	2
+cuocere		v. tr. e intr.	2
 cuoco		s.m.	2
 cuore		s.m.	1
 cupo		agg. s.m.	2
@@ -1845,7 +1847,8 @@ curvo		agg. s.m.	2
 cuscino		s.m.	2
 custode		s.m. e f. agg.	2
 custodia		s.f.	2
-custodire		v.tr. da prep.	2
+custodire		v.tr.	2
+da	1	prep.	1
 dado		s.m.	3
 danese		agg. s.m. e f.	3
 dannato		p.pass. agg. s.m.	2
@@ -1972,7 +1975,7 @@ dibattito		s.m.	2
 dicembre		s.m.	1
 dichiarare		v.tr.	1
 dichiarazione		s.f.	1
-diciotto		agg.num.card.inv. s.m.inv. s.f.pl.	2
+diciotto		agg. num.card.inv. s.m.inv. s.f.pl.	2
 dieci		agg.num.card.inv. s.m.inv. s.m.pl. s.f.pl.	1
 diecimila		agg.num.card.inv. s.m.inv.	2
 dieta	1	s.f.	2
@@ -2137,7 +2140,7 @@ dolcezza		s.f.	2
 dolcificante		p.pres. agg. s.m.	3
 dolciume		s.m.	3
 dolere		v.intr.	3
-dolersi		v.pronom.intr.	3
+dolersi		v.pronom. intr.	3
 dollaro		s.m.	1
 dolore		s.m.	1
 doloroso		agg.	2
@@ -2190,13 +2193,14 @@ dublinese		agg. s.m. e f.	3
 due		agg.num.card.inv. s.m.inv. s.f.pl.	1
 duecento		agg.num.card.inv. s.m.inv.	2
 duello		s.m.	2
-duemila		agg.num.card.inv. s.m.inv.	2
+duemila		agg. num.card.inv. s.m.inv.	2
 dunque		cong. s.m.inv.	1
 duomo	1	s.m.	3
 durante		p.pres. prep. s.m.inv.	1
 durare		v.intr. v.tr.	1
 durata		s.f.	1
-duro	1	agg. s.m. avv. e s.f. e m.inv. e cong.	1
+duro	1	agg. s.m. avv. e s.f. e m.inv.	1
+e	2	cong.	1
 ebbene		cong.	2
 ebraico		agg. s.m.	2
 ebreo		agg. s.m.	1
@@ -2421,8 +2425,9 @@ evidenziatore		agg. s.m.	3
 evitare		v.tr.	1
 evocare		v.tr.	2
 evoluzione		s.f.	2
-ex		agg. inv. s.m. e f.inv. prep.	1
-extra		agg.inv. s.m. e f.inv. fa avv.	2
+ex		agg.inv. s.m. e f.inv. prep.	1
+extra		agg.inv. s.m. e f.inv.	2
+fa	2	avv.	1
 fabbrica		s.f.	1
 fabbricare		v.tr. v.intr.	2
 fabbro		s.m.	3
@@ -2747,7 +2752,8 @@ furioso		agg.	2
 furto		s.m.	2
 fusione		s.f.	2
 fuso	2	p.pass. agg. s.m.	2
-futuro		agg. s.m. gabbia s.f.	1
+futuro		agg. s.m.	1
+gabbia		s.f.	2
 galassia		s.f.	2
 galeotto	1	s.m.	3
 galera	1	s.f.	2
@@ -2971,11 +2977,13 @@ guidatore		s.m.	3
 guinzaglio		s.m.	3
 gustare		v.tr. v.intr.	2
 gusto		s.m.	1
-gustoso		agg. hamburger s.m.inv.	3
+gustoso		agg.	3
+hamburger		s.m.inv.	3
 hobby		s.m.inv.	2
 home		s.f.inv.	2
 hotel		s.m.inv.	2
-hyperlink		s.m.inv. i s.f. e m.inv.	2
+hyperlink		s.m.inv.	2
+i	1	s.f. e m.inv.	3
 i	2	art.det.m.pl.	2
 icona		s.f.	2
 ics		s.f. e m.inv.	3
@@ -3371,11 +3379,14 @@ istruttivo		agg.	3
 istruttore		s.m.	3
 istruzione		s.f.	1
 italiano		agg. s.m.	1
-iugoslavo		agg. s.m. jeans s.m.inv. karatè s.m.inv.	3
+iugoslavo		agg. s.m.	3
+jeans		s.m.inv.	2
+karatè		s.m.inv.	3
 ketchup		s.m.inv.	3
 killer		s.m. e f.inv. agg.inv.	2
 kit		s.m.inv.	3
-kiwi		s.m.inv. là avv.	3
+kiwi		s.m.inv.	3
+là		avv.	1
 la	1	art.det.f.sing. pron.pers. di terza pers.f.sing.	1
 labbro		s.m.	1
 labirinto		s.m.	3
@@ -3582,7 +3593,8 @@ luogo		s.m.	1
 lupo		s.m.	1
 lussemburghese		agg. s.m. e f.	3
 lusso		s.m.	2
-lutto		s.m. ma cong. s.m.inv.	2
+lutto		s.m.	2
+ma	1	cong. s.m.inv.	1
 maccherone		s.m.	3
 macchia	1	s.f.	1
 macchina		s.f.	1
@@ -3737,7 +3749,7 @@ mattina	1	s.f.	1
 mattinata		s.f.	2
 mattino		s.m.	1
 matto	1	agg. s.m.	1
-mattone		s.m. agg.inv. s.m.inv.	2
+mattone		s.m. agg. inv. s.m.inv.	2
 maturare		v.intr. e tr.	2
 maturità		s.f.inv.	2
 maturo		agg.	2
@@ -3840,7 +3852,7 @@ miglioramento		s.m.	2
 migliorare		v.tr. e intr.	1
 migliore		agg. s.m. e f. avv.	1
 mignolo		s.m.	3
-mila		agg.num.card.inv.	1
+mila		agg.num. card.inv.	1
 milanese		agg. s.m. e f.	2
 miliardo		s.m.	1
 milione		s.m.	1
@@ -3854,7 +3866,7 @@ minacciare		v.tr.	1
 minchia		s.f.	2
 minestra		s.f.	3
 minestrone		s.m.	3
-mini	1	agg.inv.	3
+mini	1	agg. inv.	3
 miniera		s.f.	2
 minigonna		s.f.	3
 minimo		agg. s.m.	1
@@ -3864,7 +3876,7 @@ minoranza		s.f.	2
 minore		agg. s.m. e f.	1
 minuscolo		agg.	2
 minuto	1	s.m.	1
-mio		agg.poss. di prima pers.sing. pron. poss. di prima pers.sing.	1
+mio		agg.poss. di prima pers.sing. pron.poss. di prima pers.sing.	1
 miracolo		s.m.	1
 mirare		v.tr. e intr.	2
 mischiare		v.tr.	2
@@ -3997,7 +4009,8 @@ mutare		v.tr. e intr.	2
 mutazione		s.f.	2
 mutilato		p.pass. agg. s.m.	3
 muto	1	agg. s.m.	2
-mutuo	1	s.m. nanna s.f.	2
+mutuo	1	s.m.	2
+nanna		s.f.	3
 nano		agg. s.m.	2
 napoletano		agg. s.m.	2
 narrare		v.tr.	2
@@ -4053,7 +4066,7 @@ nero		agg. s.m.	1
 nervo		s.m.	2
 nervosismo		s.m.	3
 nervoso		agg. s.m.	1
-nessuno		agg.indef. pron. indef.m. s.m.	1
+nessuno		agg. indef. pron.indef.m. s.m.	1
 nettare	1	s.m.	3
 netto		agg. s.m. avv.	2
 network		s.m.inv.	2
@@ -4113,7 +4126,7 @@ nube		s.f.	2
 nucleare		agg. s.m.	1
 nucleo		s.m.	2
 nudo		agg. s.m.	1
-nulla		pron. indef.inv. s.m.inv. avv.	1
+nulla		pron.indef.inv. s.m.inv. avv.	1
 numerare		v.tr.	2
 numerazione		s.f.	3
 numero		s.m.	1
@@ -4126,7 +4139,8 @@ nuovo		agg. s.m.	1
 nutrire		v.tr.	2
 nuvola		s.f.	2
 nuvoloso		agg.	3
-nylon		s.m.inv. o s.f. e m.inv.	3
+nylon		s.m.inv.	3
+o	1	s.f. e m.inv.	3
 o	2	cong.	1
 obbedire		v.intr.	2
 obbiettivo		agg. s.m.	3
@@ -4292,7 +4306,7 @@ ottavo		agg.num.ord. s.m.	2
 ottenere		v.tr.	1
 ottica	1	s.f.	2
 ottimo		agg. s.m.	1
-otto		agg.num. card.inv. s.m.inv. s.f.pl.	1
+otto		agg.num.card.inv. s.m.inv. s.f.pl.	1
 ottobre		s.m.	1
 ottone		s.m.	3
 ovale		agg. s.m. s.f.	3
@@ -4306,7 +4320,8 @@ ovvero		cong.	1
 ovviamente		avv.	1
 ovviare		v.intr. e tr.	2
 ovvio		agg.	2
-ozono		s.m. pacchetto s.m.	3
+ozono		s.m.	3
+pacchetto	1	s.m.	2
 pacco		s.m.	2
 pace	1	s.f.	1
 padella		s.f.	3
@@ -4689,7 +4704,7 @@ pipì	1	s.f.inv. s.m.inv.	3
 pipistrello		s.m.	3
 pirata		s.m.	2
 piscina		s.f.	2
-pisello		s.m. s.m.inv. agg.inv.	3
+pisello		s.m. s.m.inv. agg. inv.	3
 pisolino		s.m.	3
 pista		s.f.	2
 pistacchio		s.m. s.m.inv. agg.inv.	3
@@ -4715,7 +4730,7 @@ platino		s.m. s.m.inv. agg.inv.	3
 plurale		s.m. agg.	3
 pneumatico	1	s.m.	3
 pochino		s.m.	2
-poco		agg.indef. pron. indef. s.m. avv.	1
+poco		agg.indef. pron.indef. s.m. avv.	1
 podere	1	s.m.	3
 poema		s.m.	2
 poesia		s.f.	1
@@ -4759,7 +4774,7 @@ pompelmo		s.m.	3
 pompiere	1	s.m.	3
 ponte		s.m.	1
 pony	1	s.m.inv.	3
-pop		agg. inv. s.m.inv.	2
+pop		agg.inv. s.m.inv.	2
 popolare	1	agg. s.m.	1
 popolare	2	v.tr.	2
 popolarità		s.f.inv.	3
@@ -5055,7 +5070,7 @@ puma		s.m.inv.	3
 pungere		v.tr.	3
 punire		v.tr.	2
 punizione		s.f.	2
-punk		agg.inv. s.m. e f.inv.	3
+punk		agg. inv. s.m. e f.inv.	3
 punta	1	s.f.	1
 puntare	1	v.tr. e intr.	1
 puntata	2	s.f.	2
@@ -5078,7 +5093,8 @@ purtroppo		avv.	1
 puttana		s.f.	2
 puzza		s.f.	2
 puzzare		v.intr.	2
-puzzle		s.m.inv. qua avv.	3
+puzzle		s.m.inv.	3
+qua	1	avv.	1
 quaderno		s.m.	2
 quadrato	2	p.pass. agg.	2
 quadrifoglio		s.m.	3
@@ -5103,11 +5119,11 @@ quartiere		s.m.	1
 quarto		agg.num.ord. s.m.	1
 quasi		avv. cong.	1
 quattordici		agg.num.card.inv. s.m.inv. s.f. pl.	2
-quattro		agg. num.card.inv. s.m.inv. s.f.pl.	1
+quattro		agg.num.card.inv. s.m.inv. s.f.pl.	1
 quello		agg.dimostr. pron.dimostr.m.	1
 quercia		s.f.	3
 questione		s.f.	1
-questo		agg.dimostr. pron. dimostr.m.	1
+questo		agg.dimostr. pron.dimostr.m.	1
 questura		s.f.	2
 qui		avv.	1
 quindi		avv. cong.	1
@@ -5116,7 +5132,8 @@ quinta		s.f.	2
 quinto		agg.num.ord. s.m.	2
 quiz		s.m.inv.	1
 quota		s.f.	1
-quotidiano		agg. s.m. rabbia s.f.	1
+quotidiano		agg. s.m.	1
+rabbia		s.f.	1
 racchetta	1	s.f.	3
 racchiudere		v.tr.	2
 raccogliere		v.tr.	1
@@ -5341,7 +5358,7 @@ ricreazione		s.f.	3
 ridare	1	v.tr. e intr.	2
 ridere		v.intr. e tr. s.m.	1
 ridicolo		agg. s.m.	2
-ridotto		p.pass. agg. s.m.	2
+ridotto		p. pass. agg. s.m.	2
 ridurre		v.tr.	1
 riduzione		s.f.	2
 riempire		v.tr.	1
@@ -5585,7 +5602,8 @@ russare		v.intr.	3
 russo	1	agg. s.m.	1
 rustico		agg. s.m.	3
 ruttare		v.intr. e tr.	3
-rutto		s.m. sabato s.m.	3
+rutto		s.m.	3
+sabato		s.m.	1
 sabbia		s.f. s.m.inv. agg.inv.	2
 sabotare		v.tr.	3
 saccheggiare		v.tr.	3
@@ -5965,7 +5983,7 @@ seta		s.f.	2
 sete		s.f.	2
 setta		s.f.	2
 settanta		agg.num.card.inv. s.m.inv. s.m.pl.	2
-sette		agg.num.card.inv. s.m.inv. s.f.pl.	1
+sette		agg.num.card. inv. s.m.inv. s.f.pl.	1
 settembre		s.m.	1
 settentrione		s.m.	3
 settimana	1	s.f.	1
@@ -6017,7 +6035,7 @@ shopping		s.m.inv.	2
 shorts		s.m.pl.	3
 show		s.m.inv.	2
 sì	1	avv. s.m.inv. agg.inv.	1
-si	2	pron.pers. di terza pers.m. e f.sing. e pl.	1
+si	2	pron.pers. di terza pers.m. e f. sing. e pl.	1
 sia		cong.	1
 siamese		agg. s.m. e f.	3
 sicché		cong.	2
@@ -6261,7 +6279,7 @@ specchiarsi		v.pronom.intr.	3
 specchio		s.m.	1
 speciale		agg. s.m. s.f.	1
 specialista		s.m. e f.	2
-specializzato		p.pass. agg. s.m.	2
+specializzato		p. pass. agg. s.m.	2
 specialmente		avv.	2
 specie		s.f. avv.	1
 specificare		v.tr.	2
@@ -6551,7 +6569,8 @@ svolazzare		v.intr. e tr.	3
 svolgere		v.tr.	1
 svolgimento		s.m.	3
 svolta		s.f.	2
-svuotare		v.tr. tabaccaio s.m.	2
+svuotare		v.tr.	2
+tabaccaio		s.m.	3
 tabella		s.f.	2
 tacca		s.f.	3
 tacchino		s.m.	3
@@ -6775,7 +6794,7 @@ torrone		s.m.	3
 torta	1	s.f.	2
 tortellino		s.m.	3
 torto	1	s.m.	2
-tortora		s.f. agg.inv. s.m.inv.	3
+tortora		s.f. agg. inv. s.m.inv.	3
 tosare		v.tr.	3
 toscano		agg. s.m.	2
 tosse		s.f.	2
@@ -6863,7 +6882,7 @@ tremare		v.intr.	2
 tremendo		agg.	2
 trend		s.m.inv.	2
 treno	1	s.m.	1
-trenta		agg.num.card. inv. s.m.inv.	1
+trenta		agg.num.card.inv. s.m.inv.	1
 trentino	1	agg. s.m.	3
 triangolo		s.m.	2
 tribù		s.f.inv.	3
@@ -6900,7 +6919,7 @@ tumore		s.m.	2
 tunica		s.f.	3
 tunisino		agg. s.m.	3
 tunnel		s.m.inv.	3
-tuo		agg.poss. di seconda pers.sing. pron.poss. di seconda pers.sing.	1
+tuo		agg.poss. di seconda pers.sing. pron. poss. di seconda pers.sing.	1
 tuono	1	s.m.	3
 turbare		v.tr.	2
 turco		agg. s.m.	2
@@ -6914,7 +6933,8 @@ tutelare	2	v.tr.	2
 tutore		s.m.	3
 tuttavia		cong. avv.	1
 tutto		agg.indef. pron.indef. s.m.	1
-tuttora		avv. u s.f. e m.inv.	2
+tuttora		avv.	2
+u	1	s.f. e m.inv.	3
 ubriaco		agg. s.m.	2
 uccello		s.m.	1
 uccidere		v.tr.	1
@@ -6981,7 +7001,8 @@ utenza		s.f.	2
 utile		agg. s.m.	1
 utilità		s.f.inv.	2
 utilizzare		v.tr.	1
-utilizzo		s.m. vabbè inter.	2
+utilizzo		s.m.	2
+vabbè		inter.	2
 vacanza		s.f.	1
 vacca		s.f.	2
 vaccino	1	s.m.	3
@@ -7192,11 +7213,14 @@ votazione		s.f.	3
 voto	1	s.m.	1
 vu		s.f. e m.inv.	3
 vuotare		v.tr.	3
-vuoto		agg. s.m. wafer s.m.inv.	1
+vuoto		agg. s.m.	1
+wafer		s.m.inv.	3
 web		s.m.inv.	1
 weekend		s.m.inv.	2
 whisky	1	s.m.inv.	3
-wurstel		s.m.inv. yogurt s.m.inv. zaino s.m.	3
+wurstel		s.m.inv.	3
+yogurt		s.m.inv.	3
+zaino	1	s.m.	2
 zampa		s.f.	2
 zampogna		s.f.	3
 zanna		s.f.	3
