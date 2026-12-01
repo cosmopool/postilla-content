@@ -14,7 +14,7 @@ zig build test
 
 | File | What it is |
 |---|---|
-| `dict-1.0.0.db.gz` | Dictionary, gzip -9 (v1; zstd comes back later) |
+| `dict-1.1.0.db.gz` | Dictionary, gzip -9 (v1; zstd comes back later) |
 | `stories-2.0.0.db.gz` | Stories and translations, gzip -9 |
 | `SHA256SUMS` | sha256 of each package's `.db` and `.db.gz` |
 

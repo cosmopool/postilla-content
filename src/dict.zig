@@ -6,7 +6,7 @@ const Allocator = std.mem.Allocator;
 const base = @import("main.zig");
 const Db = base.Db;
 
-pub const version = "1.0.0";
+pub const version = "1.1.0";
 const out_path = "out/dict.db";
 
 pub fn build(io: Io, gpa: Allocator) !void {
