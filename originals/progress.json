@@ -2290,8 +2290,8 @@
           "batch": "pilot",
           "level": "A1",
           "story": [
-            "la-lupa-parte-prima",
-            "la-lupa-parte-seconda"
+            "postilla-backend/stories/la-lupa-parte-prima",
+            "postilla-backend/stories/la-lupa-parte-seconda"
           ],
           "flags": []
         },
