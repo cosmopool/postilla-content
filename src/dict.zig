@@ -940,10 +940,12 @@ fn addConj(a: Allocator, conj: *std.ArrayList(Conj), tense: u8, person: u8, form
 }
 
 /// Sinonimi, Contrari, Parole derivate: the word and the note in parentheses ("oblò (fig.)").
+/// kaikki also keeps what separates the words as items: punctuation (";", "[[]]"), sense numbers ("2:"),
+/// symbols ("☿") and numbers ("113"). An item with no Latin letter is not a word and is left out.
 fn links(a: Allocator, in: []const KLink) ![]const Link {
     var out: std.ArrayList(Link) = .empty;
     for (in) |l| {
-        if (l.word.len == 0) continue;
+        if (!hasLetter(l.word)) continue;
         var note: ?Str = null;
         for ([_][]const Str{ l.tags, l.raw_tags }) |list| for (list) |t| {
             if (note == null) note = labels.get(t) orelse t;
@@ -951,6 +953,16 @@ fn links(a: Allocator, in: []const KLink) ![]const Link {
         try out.append(a, .{ .word = l.word, .note = note });
     }
     return out.items;
+}
+
+/// A Latin letter, with or without an accent: `isWordChar`'s ranges in stories.zig, without the digits.
+fn hasLetter(s: Str) bool {
+    var it = std.unicode.Utf8View.initUnchecked(s).iterator();
+    while (it.nextCodepoint()) |cp| switch (cp) {
+        'a'...'z', 'A'...'Z', 0xC0...0xD6, 0xD8...0xF6, 0xF8...0x24F => return true,
+        else => {},
+    };
+    return false;
 }
 
 // ---------------------------------------------------------------- step 7: one entry per lemma and class
@@ -1239,6 +1251,27 @@ test "conjugation tenses and persons" {
     try std.testing.expectEqual(@as(?u8, 4), tenseOf(&.{ "future", "second-person", "singular" }));
     try std.testing.expectEqual(@as(?u8, null), tenseOf(&.{"present"})); // condizionale
     try std.testing.expectEqual(@as(?u8, 5), tenseOf(&.{"imperative"}));
+}
+
+test "word links keep only words" {
+    var arena_state: std.heap.ArenaAllocator = .init(std.testing.allocator);
+    defer arena_state.deinit();
+    const a = arena_state.allocator();
+    // kaikki keeps a section's punctuation, sense numbers, symbols and numbers as items.
+    const e = try std.json.parseFromSliceLeaky(KEntry, a,
+        \\{"word":"braccio","pos":"noun","senses":[{"glosses":["arto"]}],
+        \\ "synonyms":[{"word":"lato"},{"word":";"},{"word":"settore"},{"word":"2:"},{"word":"☿"},{"word":"113"},{"word":"è"},{"word":"pronto intervento"}],
+        \\ "antonyms":[{"word":"[[]]"},{"word":"\""},{"word":"飲兵衛"}],
+        \\ "derived":[{"word":"(="},{"word":"«"},{"word":"bracciale","tags":["figuratively"]}]}
+    , .{ .ignore_unknown_fields = true });
+    var report: Report = .{};
+    const d = try toData(a, e, "sostantivo", .empty, &report);
+
+    var out: Io.Writer.Allocating = .init(a);
+    try std.json.Stringify.value(.{ .syn = d.syn, .ant = d.ant, .derived = d.derived }, .{ .emit_null_optional_fields = false }, &out.writer);
+    try std.testing.expectEqualStrings(
+        \\{"syn":[{"word":"lato"},{"word":"settore"},{"word":"è"},{"word":"pronto intervento"}],"derived":[{"word":"bracciale","note":"fig."}]}
+    , out.written());
 }
 
 test "Italian section of the wikitext" {
