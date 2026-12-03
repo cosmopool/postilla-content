@@ -45,7 +45,7 @@ CREATE TABLE form  (form TEXT NOT NULL, form_norm TEXT NOT NULL, entry_id INTEGE
 -- indexes: entry(word), entry(word_norm), form(form), form(form_norm)
 ```
 
-- `entry`: one row per lemma and word class. `word` in its original spelling; `word_norm` lowercase with accents stripped (ARQ-63).
+- `entry`: one row per lemma and word class. Wiktionary splits some lemmas into sections (one per valency, gender, plural or meaning); since 1.2.0 they are joined into that one row, with the senses of the section with the most senses first (`corrections.tsv` can keep the Wiktionary order). `word` in its original spelling; `word_norm` lowercase with accents stripped (ARQ-63).
 - `pos`: the word class in Italian (`sostantivo`, `verbo`, `aggettivo`, `avverbio`, `nome proprio`, `locuzione`…).
 - `band`: NVdB band (ARQ-64): 0 outside · 1 fondamentale · 2 alto uso · 3 alta disponibilità. There is no rank within a band: the NVdB only publishes the bands.
 - `form`: form → lemma, including the lemma itself ("legno" → *legno*), forms from the conjugation tables with a clitic ("si siede" → *sedersi*), the participle and the gerund. A form can lead to more than one lemma ("porta" → *portare*, *porgere*).
@@ -57,18 +57,18 @@ CREATE TABLE form  (form TEXT NOT NULL, form_norm TEXT NOT NULL, entry_id INTEGE
 | Field | Type | Entry section |
 |---|---|---|
 | `word`, `pos` | text | Lemma and Classe |
-| `tags` | list: `maschile`, `femminile`, `invariabile` | Classe |
-| `valency` | `transitivo` · `intransitivo` · `intransitivo pronominale` · `riflessivo` | Classe (verb) |
+| `tags` | list: `maschile`, `femminile`, `invariabile`; in a joined entry, only what its sections agree on | Classe |
+| `valency` | `transitivo` · `intransitivo` · `intransitivo pronominale` · `riflessivo` · `ausiliare`; when a joined entry's sections differ, their values joined with ` e ` ("intransitivo e ausiliare") | Classe (verb) |
 | `aux` | `avere` · `essere` | Classe (verb) |
-| `flex` | list of `{form, tags}`; `tags` such as "plurale", "femminile singolare" | Flessione |
+| `flex` | list of `{form, tags, senses?}`; `tags` such as "plurale", "femminile singolare"; `senses` (since 1.2.0): the numbers of the senses the form holds for, from 1, omitted when it holds for all. An invariable section of a joined entry gives the word itself as its plural | Flessione |
 | `syll` | list of syllables, with the stress accent | Sillabazione |
 | `ipa` | text | Pronuncia |
 | `gloss` | up to 3 Portuguese translations | Glosa PT |
 | `gloss_src` | `wikt` · `wikdict` · `pivo-en` · `correzione` | (credit) |
-| `senses` | list of `{gloss, labels?, examples?}`; `labels` are abbreviations (`fig.`, `med.`) | Significati |
+| `senses` | list of `{gloss, labels?, examples?}`; `labels` are abbreviations (`fig.`, `med.`). Where a joined entry's sections differ, each sense's labels start with its section's: valency (`tr.`, `intr.`, `intr. pron.`, `rifl.`, `aus.`), gender (`m.`, `f.`, `m. e f.`), plural (`inv.`, `pl. bracci`) | Significati |
 | `conj` | list of `{tense, person, forms}`; `tense` 1 presente · 2 passato prossimo · 3 imperfetto · 4 futuro · 5 imperativo; `person` 1 io … 6 loro; in the imperative, the `forms` of `person` 2 include the negative ("non parlare") | Coniugazione |
 | `participle`, `gerund` | text | Coniugazione |
-| `etym` | text | Etimologia |
+| `etym` | text; a joined entry's different etymologies are separated by a blank line | Etimologia |
 | `syn`, `ant`, `derived` | list of `{word, note?}` | Sinonimi, Contrari, Parole derivate |
 | `related`, `confusables` | list of words | Termini correlati, Da non confondere con |
 | `altered` | list of `{word, kind}`; `kind` `diminutivo` · `accrescitivo` · `vezzeggiativo` · `peggiorativo` | Alterati |
@@ -127,4 +127,4 @@ One sentence per line; each paragraph must have as many Italian lines as Portugu
 | File | What it is |
 |---|---|
 | `nvdb.tsv` | NVdB (De Mauro, 2016): lemma, homograph, classes, band. Extracted once from the Internazionale PDF by `tools/nvdb_extract.py` (band from the font: bold, regular, italic) |
-| `corrections.tsv` | lemma, class, field, value. `gloss` field: translations separated by ` \| ` |
+| `corrections.tsv` | lemma, class, field, value. `gloss` field: translations separated by ` \| `. `order` field: `wiktionary` keeps the Wiktionary order of a split lemma's sections |

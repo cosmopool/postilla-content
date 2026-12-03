@@ -38,6 +38,8 @@ pub fn build(io: Io, gpa: Allocator) !void {
 
     std.debug.print("kaikki it…\n", .{});
     try readEntries(io, gpa, db, wiki, glosses, nvdb, corrections);
+    const joined = try mergeSections(gpa, db, corrections);
+    std.debug.print("  {d} lemmas in sections joined ({d} rows)\n", .{ joined.lemmas, joined.rows });
 
     try writeMeta(io, db, arena);
     std.debug.print("indexes and VACUUM…\n", .{});
@@ -99,7 +101,8 @@ const KEntry = struct {
 
 const Link = struct { word: Str, note: ?Str = null };
 const Altered = struct { word: Str, kind: Str };
-const Flex = struct { form: Str, tags: Str };
+/// `senses`: the numbers (from 1) of the senses the form holds for; null when it holds for all.
+const Flex = struct { form: Str, tags: Str, senses: ?[]const u16 = null };
 const Sense = struct { gloss: Str, labels: ?[]const Str = null, examples: ?[]const Str = null };
 const Conj = struct { tense: u8, person: u8, forms: []const Str };
 
@@ -162,6 +165,7 @@ const valency_cats = [_]Pair{
     .{ "Verbi riflessivi_in_italiano", "riflessivo" },
     .{ "Verbi transitivi_in_italiano", "transitivo" },
     .{ "Verbi intransitivi_in_italiano", "intransitivo" },
+    .{ "Verbi ausiliari_in_italiano", "ausiliare" },
 };
 
 /// Register and domain labels → Italian abbreviation (dictionary.md, Significati).
@@ -625,6 +629,7 @@ fn bandOf(nvdb: Nvdb, buf: []u8, word: Str, pos: Str) u8 {
 
 /// corrections.tsv: lemma, class, field, value. `gloss` field: translations separated by " | ".
 /// `band` field: the NVdB band of an entry the NVdB lists under another lemma ("della" → di).
+/// `order` field: `wiktionary` keeps the order of the lemma's Wiktionary sections (mergeSections).
 const Corrections = std.StringHashMapUnmanaged(Str);
 
 fn readCorrections(io: Io, arena: Allocator) !Corrections {
@@ -948,6 +953,247 @@ fn links(a: Allocator, in: []const KLink) ![]const Link {
     return out.items;
 }
 
+// ---------------------------------------------------------------- step 7: one entry per lemma and class
+
+const valency_abbr = std.StaticStringMap(Str).initComptime(.{
+    .{ "transitivo", "tr." },   .{ "intransitivo", "intr." }, .{ "intransitivo pronominale", "intr. pron." },
+    .{ "riflessivo", "rifl." }, .{ "ausiliare", "aus." },
+});
+
+/// Wiktionary splits a lemma into sections (valency, auxiliary use, gender, homographs), one kaikki
+/// entry each. Each (word, pos) group becomes its lowest row, and its forms point there.
+fn mergeSections(gpa: Allocator, db: Db, corrections: Corrections) !struct { lemmas: usize, rows: usize } {
+    var arena_state: std.heap.ArenaAllocator = .init(gpa);
+    defer arena_state.deinit();
+    const a = arena_state.allocator();
+
+    const Row = struct { id: i64, word: Str, pos: Str, data: Data };
+    var rows: std.ArrayList(Row) = .empty;
+    const sel = try db.prepare(
+        \\SELECT id, word, pos, data FROM entry
+        \\WHERE (word, pos) IN (SELECT word, pos FROM entry GROUP BY word, pos HAVING count(*) > 1)
+        \\ORDER BY word, pos, id
+    );
+    while (try sel.step()) {
+        const text = try a.dupe(u8, sel.colText(3));
+        try rows.append(a, .{
+            .id = sel.colInt(0),
+            .word = try a.dupe(u8, sel.colText(1)),
+            .pos = try a.dupe(u8, sel.colText(2)),
+            .data = try std.json.parseFromSliceLeaky(Data, a, text, .{ .ignore_unknown_fields = true }),
+        });
+    }
+    sel.finalize();
+
+    try db.exec("BEGIN; CREATE TEMP TABLE merged (old INTEGER PRIMARY KEY, new INTEGER NOT NULL)");
+    const upd = try db.prepare("UPDATE entry SET data = ?1 WHERE id = ?2");
+    const ins = try db.prepare("INSERT INTO merged (old, new) VALUES (?1, ?2)");
+    var json: Io.Writer.Allocating = .init(gpa);
+    defer json.deinit();
+    var key_buf: [1024]u8 = undefined;
+    var groups: usize = 0;
+    var i: usize = 0;
+    while (i < rows.items.len) : (groups += 1) {
+        const first = rows.items[i];
+        var j = i + 1;
+        while (j < rows.items.len and std.mem.eql(u8, rows.items[j].word, first.word) and std.mem.eql(u8, rows.items[j].pos, first.pos)) j += 1;
+        const sections = try a.alloc(Data, j - i);
+        for (rows.items[i..j], sections) |r, *s| s.* = r.data;
+        const key = std.fmt.bufPrint(&key_buf, "{s}\x00{s}\x00order", .{ first.word, first.pos }) catch "";
+        const keep_order = if (corrections.get(key)) |v| std.mem.eql(u8, v, "wiktionary") else false;
+
+        json.clearRetainingCapacity();
+        try std.json.Stringify.value(try mergeData(a, sections, keep_order), .{ .emit_null_optional_fields = false }, &json.writer);
+        upd.text(1, json.written());
+        upd.int(2, first.id);
+        try upd.run();
+        for (rows.items[i + 1 .. j]) |r| {
+            ins.int(1, r.id);
+            ins.int(2, first.id);
+            try ins.run();
+        }
+        i = j;
+    }
+    upd.finalize();
+    ins.finalize();
+    try db.exec(
+        \\UPDATE form SET entry_id = (SELECT new FROM merged WHERE old = form.entry_id)
+        \\  WHERE entry_id IN (SELECT old FROM merged);
+        \\DELETE FROM entry WHERE id IN (SELECT old FROM merged);
+        \\DELETE FROM form WHERE rowid NOT IN (SELECT min(rowid) FROM form GROUP BY form, entry_id);
+        \\DROP TABLE merged;
+        \\COMMIT;
+    );
+    return .{ .lemmas = groups, .rows = rows.items.len };
+}
+
+/// The senses of every section in one list, the section with the most senses first (ties, and
+/// `keep_order`, keep the Wiktionary order). Where the sections differ in valency, gender or plural,
+/// each sense starts with its section's label, the class line keeps what they share (and lists the
+/// valencies), and each form of `flex` says which senses it holds for. What they share appears once.
+/// A section with no senses only counts when no section has any.
+fn mergeData(a: Allocator, sections: []const Data, keep_order: bool) !Data {
+    const order = try a.alloc(usize, sections.len);
+    for (order, 0..) |*o, k| o.* = k;
+    if (!keep_order) std.sort.insertion(usize, order, sections, struct {
+        fn more(s: []const Data, x: usize, y: usize) bool {
+            return s[x].senses.len > s[y].senses.len;
+        }
+    }.more);
+    var any_senses = false;
+    for (sections) |s| any_senses = any_senses or s.senses.len > 0;
+
+    // The labels: "intr.", "f.", "inv." or "pl. bracci". Empty: the section says nothing.
+    const Pills = struct { valency: Str, gender: Str, plural: Str };
+    const pills = try a.alloc(Pills, sections.len);
+    var gendered_plural = false;
+    for (sections, pills) |s, *p| {
+        const tags = s.tags orelse &.{};
+        const m = has(tags, "maschile");
+        const f = has(tags, "femminile");
+        var plural: std.ArrayList(u8) = .empty;
+        for (s.flex orelse &.{}) |fl| {
+            if ((!any_senses or s.senses.len > 0) and isPlural(fl.tags) and !std.mem.eql(u8, fl.tags, "plurale")) gendered_plural = true;
+            if (!std.mem.eql(u8, fl.tags, "plurale") and !std.mem.eql(u8, fl.tags, "maschile plurale")) continue;
+            try plural.appendSlice(a, if (plural.items.len == 0) "pl. " else ", ");
+            try plural.appendSlice(a, fl.form);
+        }
+        p.* = .{
+            .valency = if (s.valency) |v| valency_abbr.get(v) orelse v else "",
+            .gender = if (m and f) "m. e f." else if (m) "m." else if (f) "f." else "",
+            .plural = if (has(tags, "invariabile")) "inv." else plural.items,
+        };
+    }
+    var differs = [3]bool{ false, false, false };
+    inline for (.{ "valency", "gender", "plural" }, 0..) |name, d| {
+        var seen: Str = "";
+        for (sections, pills) |s, p| {
+            const v = @field(p, name);
+            if ((any_senses and s.senses.len == 0) or v.len == 0) continue;
+            if (seen.len == 0) seen = v else if (!std.mem.eql(u8, seen, v)) differs[d] = true;
+        }
+    }
+
+    var senses: std.ArrayList(Sense) = .empty;
+    const start = try a.alloc(usize, sections.len);
+    for (order) |k| {
+        start[k] = senses.items.len;
+        var lead: std.ArrayList(Str) = .empty;
+        inline for (.{ "valency", "gender", "plural" }, 0..) |name, d| {
+            if (differs[d] and @field(pills[k], name).len > 0) try lead.append(a, @field(pills[k], name));
+        }
+        for (sections[k].senses) |s| {
+            var labs: std.ArrayList(Str) = .empty;
+            try labs.appendSlice(a, lead.items);
+            for (s.labels orelse &.{}) |l| {
+                if (!has(labs.items, l)) try labs.append(a, l);
+            }
+            try senses.append(a, .{ .gloss = s.gloss, .labels = orNull(Str, labs.items), .examples = s.examples });
+        }
+    }
+
+    // One form per spelling and number (all flex tags say singolare or plurale); an invariable section gives the word as its plural when
+    // another section's plural differs, tagged like the other plurals so the class line reads the same.
+    const Form = struct { form: Str, tags: Str, senses: std.ArrayList(u16) };
+    var forms: std.ArrayList(Form) = .empty;
+    for (order) |k| {
+        if (any_senses and sections[k].senses.len == 0) continue;
+        var list: std.ArrayList(Flex) = .empty;
+        try list.appendSlice(a, sections[k].flex orelse &.{});
+        if (differs[2] and std.mem.eql(u8, pills[k].plural, "inv.")) {
+            const g = pills[k].gender;
+            const tags = if (!gendered_plural) "plurale" else if (std.mem.eql(u8, g, "m.")) "maschile plurale" else if (std.mem.eql(u8, g, "f.")) "femminile plurale" else "femminile maschile plurale";
+            try list.append(a, .{ .form = sections[k].word, .tags = tags });
+        }
+        for (list.items) |f| {
+            const form = for (forms.items) |*h| {
+                if (std.mem.eql(u8, h.form, f.form) and isPlural(h.tags) == isPlural(f.tags)) break h;
+            } else blk: {
+                try forms.append(a, .{ .form = f.form, .tags = f.tags, .senses = .empty });
+                break :blk &forms.items[forms.items.len - 1];
+            };
+            if (f.tags.len > form.tags.len) form.tags = f.tags;
+            for (start[k] + 1..start[k] + sections[k].senses.len + 1) |n| {
+                const last = if (form.senses.items.len == 0) 0 else form.senses.items[form.senses.items.len - 1];
+                if (n > last) try form.senses.append(a, @intCast(n));
+            }
+        }
+    }
+    const flex = try a.alloc(Flex, forms.items.len);
+    for (forms.items, flex) |g, *f| f.* = .{
+        .form = g.form,
+        .tags = g.tags,
+        .senses = if (g.senses.items.len == 0 or g.senses.items.len == senses.items.len) null else g.senses.items,
+    };
+
+    var tags: std.ArrayList(Str) = .empty;
+    var valencies: std.ArrayList(Str) = .empty;
+    for (order) |k| {
+        const s = sections[k];
+        if (any_senses and s.senses.len == 0) continue;
+        for (s.tags orelse &.{}) |t| {
+            if (std.mem.eql(u8, t, "invariabile") and differs[2]) continue;
+            if (std.mem.eql(u8, t, "maschile") or std.mem.eql(u8, t, "femminile")) {
+                // A gender stays when every section that gives one gives it.
+                const shared = for (sections) |o| {
+                    const ot = o.tags orelse &.{};
+                    if ((any_senses and o.senses.len == 0) or !(has(ot, "maschile") or has(ot, "femminile"))) continue;
+                    if (!has(ot, t)) break false;
+                } else true;
+                if (!shared) continue;
+            }
+            if (!has(tags.items, t)) try tags.append(a, t);
+        }
+        if (s.valency) |v| {
+            if (!has(valencies.items, v)) try valencies.append(a, v);
+        }
+    }
+
+    var valency: ?Str = if (valencies.items.len > 0) valencies.items[0] else null;
+    if (differs[0]) {
+        const last = valencies.items.len - 1;
+        valency = try std.fmt.allocPrint(a, "{s} e {s}", .{ try std.mem.join(a, ", ", valencies.items[0..last]), valencies.items[last] });
+    }
+    var out: Data = .{
+        .word = sections[0].word,
+        .pos = sections[0].pos,
+        .tags = orNull(Str, tags.items),
+        .valency = valency,
+        .flex = orNull(Flex, flex),
+        .senses = senses.items,
+    };
+    inline for (.{ "aux", "syll", "ipa", "conj", "participle", "gerund", "related", "altered", "confusables" }) |name| {
+        for (order) |k| if (@field(sections[k], name)) |v| {
+            @field(out, name) = v;
+            break;
+        };
+    }
+    for (order) |k| if (sections[k].gloss) |g| {
+        out.gloss = g;
+        out.gloss_src = sections[k].gloss_src;
+        break;
+    };
+    var etyms: std.ArrayList(Str) = .empty;
+    for (order) |k| if (sections[k].etym) |e| {
+        if (!has(etyms.items, e)) try etyms.append(a, e);
+    };
+    if (etyms.items.len > 0) out.etym = try std.mem.join(a, "\n\n", etyms.items);
+    inline for (.{ "syn", "ant", "derived" }) |name| {
+        var list: std.ArrayList(Link) = .empty;
+        for (order) |k| for (@field(sections[k], name) orelse &.{}) |l| {
+            for (list.items) |x| {
+                if (std.mem.eql(u8, x.word, l.word)) break;
+            } else try list.append(a, l);
+        };
+        @field(out, name) = orNull(Link, list.items);
+    }
+    return out;
+}
+
+fn isPlural(tags: Str) bool {
+    return std.mem.indexOf(u8, tags, "plurale") != null;
+}
+
 // ---------------------------------------------------------------- meta
 
 fn writeMeta(io: Io, db: Db, arena: Allocator) !void {
@@ -1020,4 +1266,81 @@ test "Italian section of the wikitext" {
     try std.testing.expectEqualStrings("vezzeggiativo", w.altered[1].kind);
     try std.testing.expectEqual(2, w.related.len);
     try std.testing.expectEqualStrings("cassa", w.confusables[0]);
+}
+
+test "sections that share lemma and class become one entry" {
+    var arena_state: std.heap.ArenaAllocator = .init(std.testing.allocator);
+    defer arena_state.deinit();
+    const a = arena_state.allocator();
+    const db = try Db.open(":memory:");
+    defer db.close();
+    try db.exec(schema);
+    try db.exec(
+        \\INSERT INTO entry (id, word, word_norm, pos, band, data) VALUES
+        \\ (1, 'essere', 'essere', 'verbo', 1, '{"word":"essere","pos":"verbo","valency":"ausiliare","senses":[{"gloss":"aus 1"},{"gloss":"aus 2"}],"etym":"dal latino esse"}'),
+        \\ (2, 'essere', 'essere', 'verbo', 1, '{"word":"essere","pos":"verbo","valency":"intransitivo","aux":"essere","senses":[{"gloss":"int 1"},{"gloss":"int 2"},{"gloss":"int 3","labels":["fig."]}],"etym":"dal latino esse"}'),
+        \\ (3, 'braccio', 'braccio', 'sostantivo', 1, '{"word":"braccio","pos":"sostantivo","tags":["maschile"],"flex":[{"form":"braccia","tags":"plurale"}],"senses":[{"gloss":"arto"}]}'),
+        \\ (4, 'braccio', 'braccio', 'sostantivo', 1, '{"word":"braccio","pos":"sostantivo","tags":["maschile"],"flex":[{"form":"bracci","tags":"plurale"}],"senses":[{"gloss":"lampadario"},{"gloss":"congegno","labels":["estens."]}]}'),
+        \\ (5, 'riso', 'riso', 'sostantivo', 1, '{"word":"riso","pos":"sostantivo","tags":["invariabile","maschile"],"senses":[{"gloss":"chicco"},{"gloss":"farina"}]}'),
+        \\ (6, 'riso', 'riso', 'sostantivo', 1, '{"word":"riso","pos":"sostantivo","tags":["maschile"],"flex":[{"form":"risa","tags":"plurale"}],"senses":[{"gloss":"ridere"}],"etym":"dal latino risus"}'),
+        \\ (7, 'casa', 'casa', 'sostantivo', 1, '{"word":"casa","pos":"sostantivo","tags":["femminile"],"senses":[{"gloss":"edificio"}]}'),
+        \\ (8, 'letto', 'letto', 'aggettivo', 1, '{"word":"letto","pos":"aggettivo","tags":["maschile"],"flex":[{"form":"letti","tags":"maschile plurale"}],"senses":[]}'),
+        \\ (9, 'letto', 'letto', 'aggettivo', 1, '{"word":"letto","pos":"aggettivo","tags":["invariabile"],"senses":[{"gloss":"per dormire"}]}'),
+        \\ (10, 'fine', 'fine', 'sostantivo', 1, '{"word":"fine","pos":"sostantivo","tags":["maschile"],"senses":[{"gloss":"pezzo"}]}'),
+        \\ (11, 'fine', 'fine', 'sostantivo', 1, '{"word":"fine","pos":"sostantivo","tags":["femminile","maschile"],"flex":[{"form":"fini","tags":"plurale"}],"senses":[{"gloss":"motivo"},{"gloss":"termine"}]}'),
+        \\ (12, 'cambiare', 'cambiare', 'verbo', 1, '{"word":"cambiare","pos":"verbo","valency":"intransitivo","senses":[{"gloss":"diventare"}]}'),
+        \\ (13, 'cambiare', 'cambiare', 'verbo', 1, '{"word":"cambiare","pos":"verbo","valency":"transitivo","senses":[{"gloss":"sostituire"},{"gloss":"scambiare"}]}'),
+        \\ (14, 'cambiare', 'cambiare', 'verbo', 1, '{"word":"cambiare","pos":"verbo","valency":"intransitivo pronominale","senses":[{"gloss":"vestirsi"}]}');
+        \\INSERT INTO form (form, form_norm, entry_id) VALUES
+        \\ ('è', 'e', 1), ('è', 'e', 2), ('braccia', 'braccia', 3), ('braccia', 'braccia', 4),
+        \\ ('risa', 'risa', 6), ('case', 'case', 7);
+    );
+    var corrections: Corrections = .empty;
+    try corrections.put(a, "braccio\x00sostantivo\x00order", "wiktionary");
+
+    _ = try mergeSections(std.testing.allocator, db, corrections);
+
+    const one = struct {
+        fn text(al: Allocator, d: Db, sql: [:0]const u8) !Str {
+            const st = try d.prepare(sql);
+            defer st.finalize();
+            _ = try st.step();
+            return al.dupe(u8, st.colText(0));
+        }
+    }.text;
+    const senses = "SELECT group_concat(json_extract(s.value, '$.gloss') || ' ' || json_extract(s.value, '$.labels'), ' | ') FROM entry, json_each(entry.data, '$.senses') s WHERE ";
+    const flex = "SELECT group_concat(json_extract(f.value, '$.form') || ' ' || coalesce(json_extract(f.value, '$.senses'), 'all'), ' | ') FROM entry, json_each(entry.data, '$.flex') f WHERE ";
+
+    try std.testing.expectEqualStrings("1 3 5 7 8 10 12", try one(a, db, "SELECT group_concat(id, ' ') FROM (SELECT id FROM entry ORDER BY id)"));
+    // The section with most senses first; the class line joins the valencies.
+    try std.testing.expectEqualStrings("intransitivo e ausiliare", try one(a, db, "SELECT json_extract(data, '$.valency') FROM entry WHERE id = 1"));
+    try std.testing.expectEqualStrings(
+        \\int 1 ["intr."] | int 2 ["intr."] | int 3 ["intr.","fig."] | aus 1 ["aus."] | aus 2 ["aus."]
+    , try one(a, db, senses ++ "entry.id = 1"));
+    try std.testing.expectEqualStrings("essere|dal latino esse", try one(a, db, "SELECT json_extract(data, '$.aux') || '|' || json_extract(data, '$.etym') FROM entry WHERE id = 1"));
+    // `order` keeps the Wiktionary order; each plural says which senses it holds for.
+    try std.testing.expectEqualStrings(
+        \\arto ["pl. braccia"] | lampadario ["pl. bracci"] | congegno ["pl. bracci","estens."]
+    , try one(a, db, senses ++ "entry.id = 3"));
+    try std.testing.expectEqualStrings("braccia [1] | bracci [2,3]", try one(a, db, flex ++ "entry.id = 3"));
+    // An invariable section gives the word as its plural; the class line drops "invariabile".
+    try std.testing.expectEqualStrings("[\"maschile\"]", try one(a, db, "SELECT json_extract(data, '$.tags') FROM entry WHERE id = 5"));
+    try std.testing.expectEqualStrings(
+        \\chicco ["inv."] | farina ["inv."] | ridere ["pl. risa"]
+    , try one(a, db, senses ++ "entry.id = 5"));
+    try std.testing.expectEqualStrings("riso [1,2] | risa [3]", try one(a, db, flex ++ "entry.id = 5"));
+    try std.testing.expectEqualStrings("dal latino risus", try one(a, db, "SELECT json_extract(data, '$.etym') FROM entry WHERE id = 5"));
+    // The class line keeps the gender the sections share; three valencies read as a list.
+    try std.testing.expectEqualStrings("[\"maschile\"]", try one(a, db, "SELECT json_extract(data, '$.tags') FROM entry WHERE id = 10"));
+    try std.testing.expectEqualStrings(
+        \\motivo ["m. e f."] | termine ["m. e f."] | pezzo ["m."]
+    , try one(a, db, senses ++ "entry.id = 10"));
+    try std.testing.expectEqualStrings("transitivo, intransitivo e intransitivo pronominale", try one(a, db, "SELECT json_extract(data, '$.valency') FROM entry WHERE id = 12"));
+    // A section with no senses gives no labels and no forms.
+    try std.testing.expectEqualStrings("[\"invariabile\"] none", try one(a, db, "SELECT json_extract(data, '$.tags') || ' ' || coalesce(json_extract(data, '$.flex'), 'none') FROM entry WHERE id = 8"));
+    // Forms lead to the joined entry, once each; a lemma with one section is untouched.
+    try std.testing.expectEqualStrings("braccia 3 | case 7 | risa 5 | è 1", try one(a, db, "SELECT group_concat(form || ' ' || entry_id, ' | ') FROM (SELECT * FROM form ORDER BY form)"));
+    try std.testing.expectEqualStrings(
+        \\{"word":"casa","pos":"sostantivo","tags":["femminile"],"senses":[{"gloss":"edificio"}]}
+    , try one(a, db, "SELECT data FROM entry WHERE id = 7"));
 }
