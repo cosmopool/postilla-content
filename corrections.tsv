@@ -2,6 +2,7 @@
 # gloss field: translations separated by " | "
 # band: entries the NVdB lists under another lemma. Contractions, inflections and verb forms
 # read from the Wiktionary glosses and reviewed by hand (2026-12-01); function words by hand.
+# order: wiktionary keeps the Wiktionary order of a split lemma's sections (by default the one with most senses comes first), where the main sense is in a smaller one.
 agli	preposizione	band	1
 al	preposizione	band	1
 alla	preposizione	band	1
@@ -395,3 +396,12 @@ san	aggettivo	band	1
 po'	sostantivo	band	1
 po'	avverbio	band	1
 signor	sostantivo	band	1
+braccio	sostantivo	order	wiktionary
+calcio	sostantivo	order	wiktionary
+comune	sostantivo	order	wiktionary
+verde	sostantivo	order	wiktionary
+staccare	verbo	order	wiktionary
+accostare	verbo	order	wiktionary
+frenare	verbo	order	wiktionary
+governare	verbo	order	wiktionary
+soffiare	verbo	order	wiktionary
