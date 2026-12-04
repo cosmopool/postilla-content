@@ -127,4 +127,4 @@ One sentence per line; each paragraph must have as many Italian lines as Portugu
 | File | What it is |
 |---|---|
 | `nvdb.tsv` | NVdB (De Mauro, 2016): lemma, homograph, classes, band. Extracted once from the Internazionale PDF by `tools/nvdb_extract.py` (band from the font: bold, regular, italic) |
-| `corrections.tsv` | lemma, class, field, value. `gloss` field: translations separated by ` \| `. `order` field: `wiktionary` keeps the Wiktionary order of a split lemma's sections |
+| `corrections.tsv` | lemma, class, field, value. `gloss` field: translations separated by ` \| `. `order` field: `wiktionary` keeps the Wiktionary order of a split lemma's sections. `syn`, `ant`, `derived` fields: the only words that stay in that list, separated by ` \| ` |

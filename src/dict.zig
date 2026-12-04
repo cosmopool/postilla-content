@@ -708,7 +708,7 @@ fn readEntries(io: Io, gpa: Allocator, db: Db, wiki: WikiMap, glosses: Glosses, 
             continue;
         };
 
-        var data = try toData(a, e, pos, wiki, &report);
+        var data = try toData(a, e, pos, wiki, corrections, &report);
         var gl: std.ArrayList(Str) = .empty;
         const corr_key = std.fmt.bufPrint(&key_buf, "{s}\x00{s}\x00gloss", .{ e.word, pos }) catch "";
         if (corrections.get(corr_key)) |v| {
@@ -799,7 +799,7 @@ fn isLemma(e: KEntry) bool {
     return false;
 }
 
-fn toData(a: Allocator, e: KEntry, pos: Str, wiki: WikiMap, report: *Report) !Data {
+fn toData(a: Allocator, e: KEntry, pos: Str, wiki: WikiMap, corrections: Corrections, report: *Report) !Data {
     var tags: std.ArrayList(Str) = .empty;
     for (e.tags) |t| if (entry_tags.get(t)) |v| try tags.append(a, v);
 
@@ -896,9 +896,9 @@ fn toData(a: Allocator, e: KEntry, pos: Str, wiki: WikiMap, report: *Report) !Da
         .participle = participle,
         .gerund = gerund,
         .etym = if (e.etymology_texts.len > 0) e.etymology_texts[0] else null,
-        .syn = orNull(Link, try links(a, e.synonyms)),
-        .ant = orNull(Link, try links(a, e.antonyms)),
-        .derived = orNull(Link, try links(a, e.derived)),
+        .syn = orNull(Link, try links(a, e.synonyms, e.word, pos, corrections, "syn")),
+        .ant = orNull(Link, try links(a, e.antonyms, e.word, pos, corrections, "ant")),
+        .derived = orNull(Link, try links(a, e.derived, e.word, pos, corrections, "derived")),
         .related = if (w) |x| orNull(Str, x.related) else null,
         .altered = if (w) |x| orNull(Altered, x.altered) else null,
         .confusables = if (w) |x| orNull(Str, x.confusables) else null,
@@ -939,30 +939,91 @@ fn addConj(a: Allocator, conj: *std.ArrayList(Conj), tense: u8, person: u8, form
     try conj.append(a, .{ .tense = tense, .person = person, .forms = one });
 }
 
-/// Sinonimi, Contrari, Parole derivate: the word and the note in parentheses ("oblò (fig.)").
-/// kaikki also keeps what separates the words as items: punctuation (";", "[[]]"), sense numbers ("2:"),
-/// symbols ("☿") and numbers ("113"). An item with no Latin letter is not a word and is left out.
-fn links(a: Allocator, in: []const KLink) ![]const Link {
+/// The words around a link, which kaikki keeps as items of their own: "il [[singolo]]" gives "il" and
+/// "singolo", "si [[trastulla]]" gives "si" and "trastulla".
+const function_words = std.StaticStringMap(void).initComptime(.{
+    .{"il"},    .{"lo"},    .{"la"},    .{"i"},     .{"gli"},   .{"le"},    .{"l"},     .{"l'"},
+    .{"un"},    .{"uno"},   .{"una"},   .{"un'"},   .{"di"},    .{"a"},     .{"da"},    .{"in"},
+    .{"con"},   .{"su"},    .{"per"},   .{"tra"},   .{"fra"},   .{"del"},   .{"dello"}, .{"della"},
+    .{"dei"},   .{"degli"}, .{"delle"}, .{"al"},    .{"allo"},  .{"alla"},  .{"ai"},    .{"agli"},
+    .{"alle"},  .{"dal"},   .{"dallo"}, .{"dalla"}, .{"dai"},   .{"dagli"}, .{"dalle"}, .{"nel"},
+    .{"nello"}, .{"nella"}, .{"nei"},   .{"negli"}, .{"nelle"}, .{"sul"},   .{"sullo"}, .{"sulla"},
+    .{"sui"},   .{"sugli"}, .{"sulle"}, .{"col"},   .{"coi"},   .{"e"},     .{"ed"},    .{"o"},
+    .{"od"},    .{"ma"},    .{"se"},    .{"che"},   .{"mi"},    .{"ti"},    .{"si"},    .{"ci"},
+    .{"vi"},    .{"ne"},    .{"non"},   .{"anche"},
+    .{"l’"},
+    .{"un’"},
+    .{"né"},
+    .{"è"},
+    .{"più"},
+});
+
+/// Classes whose links can be a function word or a letter: "tra" → "fra", "sotto" ↔ "su", "ke" → "k".
+const short_classes = [_]Str{ "preposizione", "congiunzione", "articolo", "pronome", "avverbio", "locuzione prepositiva", "particella", "abbreviazione", "carattere", "simbolo" };
+
+/// Sinonimi, Contrari, Parole derivate: the word and the note in parentheses ("oblò (fig.)"), each word once.
+/// kaikki splits a section's free text and keeps every piece as an item. Left out: what is not a word
+/// (";", "2:", "☿", "(per es. palazzo d'abitazione", "Vedi:"), the function words around a link, a letter
+/// on its own and definitions (7 words or more). Taken apart: a broken link ("[maestro]]") and a note in
+/// parentheses ("stare (di casa)"). `corrections.tsv` can name the only words that stay in a list.
+fn links(a: Allocator, in: []const KLink, lemma: Str, pos: Str, corrections: Corrections, field: Str) ![]const Link {
+    const keep = corrections.get(try std.fmt.allocPrint(a, "{s}\x00{s}\x00{s}", .{ lemma, pos, field }));
+    const short = has(&short_classes, pos);
     var out: std.ArrayList(Link) = .empty;
-    for (in) |l| {
-        if (!hasLetter(l.word)) continue;
+    next: for (in) |l| {
         var note: ?Str = null;
         for ([_][]const Str{ l.tags, l.raw_tags }) |list| for (list) |t| {
             if (note == null) note = labels.get(t) orelse t;
         };
-        try out.append(a, .{ .word = l.word, .note = note });
+        var word = l.word;
+        if (std.mem.indexOfAny(u8, word, "[]{}") != null) {
+            var w: std.ArrayList(u8) = .empty;
+            for (word) |c| if (std.mem.indexOfScalar(u8, "[]{}", c) == null) try w.append(a, c);
+            word = w.items;
+        }
+        word = std.mem.trim(u8, word, " ");
+        if (std.mem.count(u8, word, "(") == 1 and std.mem.count(u8, word, ")") == 1) {
+            const open = std.mem.indexOfScalar(u8, word, '(').?;
+            const close = std.mem.indexOfScalar(u8, word, ')').?;
+            if (open < close and (open == 0 or close == word.len - 1)) {
+                const inside = std.mem.trim(u8, word[open + 1 .. close], " ");
+                word = std.mem.trim(u8, if (open == 0) word[close + 1 ..] else word[0..open], " ");
+                if (isWord(inside)) note = if (note) |n| try std.fmt.allocPrint(a, "{s}; {s}", .{ n, inside }) else inside;
+            }
+        }
+        if (!isWord(word)) continue;
+        if (!short) {
+            if (function_words.has(word)) continue;
+            const n = std.unicode.utf8CountCodepoints(word) catch 0;
+            if (n == 1 or (n == 2 and word[word.len - 1] == '.')) continue;
+        }
+        var words = std.mem.tokenizeScalar(u8, word, ' ');
+        var n_words: usize = 0;
+        while (words.next()) |_| n_words += 1;
+        if (n_words >= 7) continue;
+        if (keep) |k| {
+            var kept = std.mem.splitSequence(u8, k, " | ");
+            while (kept.next()) |w| {
+                if (std.mem.eql(u8, w, word)) break;
+            } else continue :next;
+        }
+        for (out.items) |x| if (std.mem.eql(u8, x.word, word)) continue :next;
+        try out.append(a, .{ .word = word, .note = note });
     }
     return out.items;
 }
 
-/// A Latin letter, with or without an accent: `isWordChar`'s ranges in stories.zig, without the digits.
-fn hasLetter(s: Str) bool {
+/// A word: a Latin letter, with or without an accent (`isWordChar`'s ranges in stories.zig, without the
+/// digits), and none of the punctuation that free text leaves in kaikki's items.
+fn isWord(s: Str) bool {
+    var letter = false;
     var it = std.unicode.Utf8View.initUnchecked(s).iterator();
     while (it.nextCodepoint()) |cp| switch (cp) {
-        'a'...'z', 'A'...'Z', 0xC0...0xD6, 0xD8...0xF6, 0xF8...0x24F => return true,
+        'a'...'z', 'A'...'Z', 0xC0...0xD6, 0xD8...0xF6, 0xF8...0x24F => letter = true,
+        '(', ')', ':', ';', '"', '“', '”', '«', '»', '=', '|', '*' => return false,
         else => {},
     };
-    return false;
+    return letter;
 }
 
 // ---------------------------------------------------------------- step 7: one entry per lemma and class
@@ -1257,21 +1318,66 @@ test "word links keep only words" {
     var arena_state: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena_state.deinit();
     const a = arena_state.allocator();
-    // kaikki keeps a section's punctuation, sense numbers, symbols and numbers as items.
-    const e = try std.json.parseFromSliceLeaky(KEntry, a,
-        \\{"word":"braccio","pos":"noun","senses":[{"glosses":["arto"]}],
-        \\ "synonyms":[{"word":"lato"},{"word":";"},{"word":"settore"},{"word":"2:"},{"word":"☿"},{"word":"113"},{"word":"è"},{"word":"pronto intervento"}],
-        \\ "antonyms":[{"word":"[[]]"},{"word":"\""},{"word":"飲兵衛"}],
-        \\ "derived":[{"word":"(="},{"word":"«"},{"word":"bracciale","tags":["figuratively"]}]}
-    , .{ .ignore_unknown_fields = true });
-    var report: Report = .{};
-    const d = try toData(a, e, "sostantivo", .empty, &report);
-
-    var out: Io.Writer.Allocating = .init(a);
-    try std.json.Stringify.value(.{ .syn = d.syn, .ant = d.ant, .derived = d.derived }, .{ .emit_null_optional_fields = false }, &out.writer);
-    try std.testing.expectEqualStrings(
-        \\{"syn":[{"word":"lato"},{"word":"settore"},{"word":"è"},{"word":"pronto intervento"}],"derived":[{"word":"bracciale","note":"fig."}]}
-    , out.written());
+    var corrections: Corrections = .empty;
+    try corrections.put(a, "beone\x00sostantivo\x00ant", "astemio");
+    const cases = [_]struct { pos: Str, kaikki: Str, links: Str }{
+        // kaikki splits a section's free text and keeps every piece as an item: punctuation, sense
+        // numbers, symbols, fragments, the words around a link ("il [[focolare]]") and broken links.
+        .{
+            .pos = "sostantivo",
+            .kaikki =
+            \\{"word":"casa","pos":"noun","senses":[{"glosses":["edificio"]}],
+            \\ "synonyms":[{"word":"edificio"},{"word":"(per es. palazzo d'abitazione"},{"word":";"},{"word":"il"},{"word":"focolare"},
+            \\  {"word":"[dimora]]"},{"word":"nido (domestico)","tags":["figuratively"]},{"word":"Vedi:"},{"word":"2:"},{"word":"☿"},
+            \\  {"word":"113"},{"word":"m"},{"word":"mura domestiche"},{"word":"casa in cui si abita in senso generico"},
+            \\  {"word":"edificio","tags":["broadly"]}],
+            \\ "antonyms":[{"word":"[[]]"},{"word":"\""},{"word":"飲兵衛"}],
+            \\ "derived":[{"word":"(="},{"word":"«"},{"word":"casale"},{"word":"(diminutivo) casetta"}]}
+            ,
+            .links =
+            \\{"syn":[{"word":"edificio"},{"word":"focolare"},{"word":"dimora"},{"word":"nido","note":"fig.; domestico"},{"word":"mura domestiche"}],"derived":[{"word":"casale"},{"word":"casetta","note":"diminutivo"}]}
+            ,
+        },
+        // In the classes of short words, a function word or a letter is a link of its own.
+        .{
+            .pos = "preposizione",
+            .kaikki =
+            \\{"word":"tra","pos":"prep","senses":[{"glosses":["in mezzo a"]}],"synonyms":[{"word":"fra"},{"word":"da"},{"word":"con"}]}
+            ,
+            .links =
+            \\{"syn":[{"word":"fra"},{"word":"da"},{"word":"con"}]}
+            ,
+        },
+        .{
+            .pos = "abbreviazione",
+            .kaikki =
+            \\{"word":"ke","pos":"abbrev","senses":[{"glosses":["che"]}],"synonyms":[{"word":"k"},{"word":"che"}]}
+            ,
+            .links =
+            \\{"syn":[{"word":"k"},{"word":"che"}]}
+            ,
+        },
+        // corrections.tsv keeps only its words: beone's antonyms swallowed a translation table.
+        .{
+            .pos = "sostantivo",
+            .kaikki =
+            \\{"word":"beone","pos":"noun","senses":[{"glosses":["chi beve molto"]}],
+            \\ "synonyms":[{"word":"ubriacone"},{"word":"spugna","tags":["figuratively"]}],
+            \\ "antonyms":[{"word":"astemio"},{"word":":"},{"word":"juoppo"},{"word":":"},{"word":"drunkard"},{"word":"astemio"}]}
+            ,
+            .links =
+            \\{"syn":[{"word":"ubriacone"},{"word":"spugna","note":"fig."}],"ant":[{"word":"astemio"}]}
+            ,
+        },
+    };
+    for (cases) |c| {
+        const e = try std.json.parseFromSliceLeaky(KEntry, a, c.kaikki, .{ .ignore_unknown_fields = true });
+        var report: Report = .{};
+        const d = try toData(a, e, c.pos, .empty, corrections, &report);
+        var out: Io.Writer.Allocating = .init(a);
+        try std.json.Stringify.value(.{ .syn = d.syn, .ant = d.ant, .derived = d.derived }, .{ .emit_null_optional_fields = false }, &out.writer);
+        try std.testing.expectEqualStrings(c.links, out.written());
+    }
 }
 
 test "Italian section of the wikitext" {
