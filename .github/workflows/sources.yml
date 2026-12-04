@@ -1,0 +1,35 @@
+# Keeps a copy of the sources `dict` reads, as they are upstream today, in a new GitHub Release:
+# sources-YYYY-MM-DD, with a SHA256SUMS. Builds read only the copy src/main.zig names, so new
+# upstream data reaches a release when a commit points `archive` and each `sha256` there at the
+# new Release (docs/CONTRACT.md, Sources).
+#
+#   gh workflow run sources
+name: sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: mlugg/setup-zig@v2 # version from minimum_zig_version in build.zig.zon
+
+      - run: zig build run -- fetch upstream
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="sources-$(date -u +%F)"
+          files=(data/*)
+          (cd data && sha256sum -- *) > SHA256SUMS
+          gh release create "$tag" "${files[@]}" SHA256SUMS --latest=false \
+            --title "$tag" \
+            --notes "$(printf 'Sources of dict, from upstream on %s.\n\n```\n%s\n```' "${tag#sources-}" "$(cat SHA256SUMS)")"
