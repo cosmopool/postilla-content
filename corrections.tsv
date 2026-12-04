@@ -3,6 +3,7 @@
 # band: entries the NVdB lists under another lemma. Contractions, inflections and verb forms
 # read from the Wiktionary glosses and reviewed by hand (2026-12-01); function words by hand.
 # order: wiktionary keeps the Wiktionary order of a split lemma's sections (by default the one with most senses comes first), where the main sense is in a smaller one.
+# syn, ant, derived: the only words that stay in that list, separated by " | ", where the section swallowed a translation table.
 agli	preposizione	band	1
 al	preposizione	band	1
 alla	preposizione	band	1
@@ -405,3 +406,14 @@ accostare	verbo	order	wiktionary
 frenare	verbo	order	wiktionary
 governare	verbo	order	wiktionary
 soffiare	verbo	order	wiktionary
+beone	sostantivo	ant	astemio
+capellone	aggettivo	ant	calvo | pelato | rapato
+capellone	sostantivo	ant	calvo | pelato | rapato
+a quattro piedi	avverbio	syn	a quattro gambe | carponi | gattoni
+a quattro gambe	avverbio	syn	a quattro piedi | carponi | gattoni
+alcione	sostantivo	syn	martin pescatore
+faccina	sostantivo	syn	emoticon
+seminudo	aggettivo	syn	spoglio | disadorno
+irrigazione	sostantivo	derived	pluvirrigazione | subirrigazione
+cingolo	sostantivo	derived	cingolato | motocingolato
+Aberdeen	nome proprio	derived	Aberdeenshire
