@@ -3,10 +3,11 @@
 What the Postilla app reads from the databases built here (ARQ-07). An incompatible change to this file bumps the package's major version (ARQ-12).
 
 ```
-zig build run -- fetch     downloads the sources into data/
-zig build run -- dict      out/dict.db
-zig build run -- stories   out/stories.db
-zig build run -- pack [p]  out/<package>-<version>.db.gz and out/SHA256SUMS (only package p, if given)
+zig build run -- fetch             downloads the sources into data/, from their archive (Sources)
+zig build run -- fetch upstream    downloads them from upstream instead, unchecked
+zig build run -- dict              out/dict.db
+zig build run -- stories           out/stories.db
+zig build run -- pack [p]          out/<package>-<version>.db.gz and out/SHA256SUMS (only package p, if given)
 zig build test
 ```
 
@@ -34,6 +35,12 @@ Only `dict` is published, to the public R2 bucket the stories live in (postilla-
 Uploading the file before the pointer means a reader that sees a new `dict/latest` always finds its file. The `.gz` goes up with `Content-Type: application/gzip`, `Cache-Control: public, max-age=31536000, immutable` and no `Content-Encoding`; `dict/latest` with `Cache-Control: no-cache`.
 
 The `release` workflow runs it: a `dict-vX.Y.Z` tag (its version must match `version` in `src/dict.zig`) builds, tests and packs the dictionary, keeps it in the tag's GitHub Release as an archive, and publishes it to staging's bucket; running the workflow by hand with the tag (`gh workflow run release -f tag=dict-vX.Y.Z`) publishes that same `.gz` to production after checking it against the Release's `SHA256SUMS`. Each GitHub environment (`staging`, `production`) holds `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`, from postilla-backend's `infra` (`tofu output -raw content_build_env_staging` and `content_build_env`). R2 tokens cover a whole bucket, not a prefix: the build writes only under `dict/` and never touches `stories/`, which is the backend's.
+
+## Sources
+
+`dict` reads the five files in `sources` (`src/main.zig`). kaikki and WikDict have no dated URL and replace their files about once a month, so builds do not read them from upstream. A GitHub Release of this repository, `sources-YYYY-MM-DD`, keeps a copy of each file. `archive` in `src/main.zig` names that Release, and each source's `sha256` pins its file. `fetch` downloads from the Release, keeps a file in `data/` whose sha256 already matches, and fails if a download does not match. Every build, local or in CI, therefore reads the same files until a commit changes them. `meta` records each file's URL and sha256.
+
+To take newer data, run `gh workflow run sources`. It downloads every source from upstream (`fetch upstream`) and keeps them in a new Release, `sources-<today>`, whose notes list each file's sha256. Then, in one commit, point `archive` and each `sha256` in `src/main.zig` at the new Release.
 
 ## `dict`
 

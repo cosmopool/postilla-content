@@ -13,10 +13,10 @@ pub fn main(init: std.process.Init) !void {
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     const cmd = if (args.len > 1) std.meta.stringToEnum(Command, args[1]) else null;
     switch (cmd orelse {
-        std.debug.print("usage: postilla-content <fetch|dict|stories|pack [dict|stories]>\n", .{});
+        std.debug.print("usage: postilla-content <fetch [upstream]|dict|stories|pack [dict|stories]>\n", .{});
         std.process.exit(2);
     }) {
-        .fetch => try fetch(init.io, init.gpa),
+        .fetch => try fetch(init.io, init.gpa, if (args.len > 2) args[2] else null),
         .dict => try dict.build(init.io, init.gpa),
         .stories => try stories.build(init.io, init.gpa),
         .pack => try pack(init.io, init.gpa, if (args.len > 2) args[2] else null),
@@ -25,19 +25,31 @@ pub fn main(init: std.process.Init) !void {
 
 // ---------------------------------------------------------------- fetch
 
-pub const Source = struct { file: []const u8, url: []const u8 };
+pub const Source = struct { file: []const u8, url: []const u8, sha256: []const u8 };
 
-/// Sources downloaded by `fetch`. Both it.wiktionary files come from the same dump.
-/// The kaikki it JSONL has no dated URL: `fetch` skips files that already exist.
+/// The GitHub Release that keeps a copy of each source, made by the `sources` workflow. kaikki and
+/// WikDict have no dated URL and replace their files about once a month, so `fetch` reads this copy and
+/// every build gets the same files until `archive` and the sums change (docs/CONTRACT.md, Sources).
+const archive = "sources-2026-12-04";
+
+/// Sources of `dict`, with the sha256 of the copy in `archive`. Both it.wiktionary files come from the same dump.
 pub const sources = [_]Source{
-    .{ .file = "kaikki-it.jsonl.gz", .url = "https://kaikki.org/itwiktionary/Italiano/kaikki.org-dictionary-Italiano.jsonl.gz" },
-    .{ .file = "itwiktionary-pages-articles.xml.bz2", .url = "https://dumps.wikimedia.org/itwiktionary/20261001/itwiktionary-20261001-pages-articles.xml.bz2" },
-    .{ .file = "wikdict-it-pt.sqlite3", .url = "https://download.wikdict.com/dictionaries/sqlite/2/it-pt.sqlite3" },
-    .{ .file = "wikdict-en-pt.sqlite3", .url = "https://download.wikdict.com/dictionaries/sqlite/2/en-pt.sqlite3" },
-    .{ .file = "kaikki-en-it.jsonl.gz", .url = "https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl.gz" },
+    .{ .file = "kaikki-it.jsonl.gz", .url = "https://kaikki.org/itwiktionary/Italiano/kaikki.org-dictionary-Italiano.jsonl.gz", .sha256 = "2d65950cb3ff432a457a9c75e96adafbee6bea344bdae13e83ab47e808b9aa6a" },
+    .{ .file = "itwiktionary-pages-articles.xml.bz2", .url = "https://dumps.wikimedia.org/itwiktionary/20261001/itwiktionary-20261001-pages-articles.xml.bz2", .sha256 = "a7a334de675ab98eef6948cd029248f20ebc185773a8984f392f2bb2d793237e" },
+    .{ .file = "wikdict-it-pt.sqlite3", .url = "https://download.wikdict.com/dictionaries/sqlite/2/it-pt.sqlite3", .sha256 = "87f26043d3a7e67a882e6252b42de8776d7b52b59cdc138eaf67781dd8263b3c" },
+    .{ .file = "wikdict-en-pt.sqlite3", .url = "https://download.wikdict.com/dictionaries/sqlite/2/en-pt.sqlite3", .sha256 = "12a4ecb1727d2ed18ade0c9db854769eb81e5ef516c9f18beca711282cde179b" },
+    .{ .file = "kaikki-en-it.jsonl.gz", .url = "https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl.gz", .sha256 = "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63" },
 };
 
-fn fetch(io: Io, gpa: std.mem.Allocator) !void {
+/// Downloads the sources into `data/` from `archive`: keeps a file whose sha256 already matches,
+/// replaces any other, and fails if a download does not match. With `from` "upstream", downloads
+/// each `url` as it is today, unchecked, for the `sources` workflow to archive.
+fn fetch(io: Io, gpa: std.mem.Allocator, from: ?[]const u8) !void {
+    const upstream = if (from) |f| std.mem.eql(u8, f, "upstream") else false;
+    if (from != null and !upstream) {
+        std.debug.print("usage: postilla-content fetch [upstream]\n", .{});
+        std.process.exit(2);
+    }
     const cwd = Io.Dir.cwd();
     try cwd.createDirPath(io, "data");
     var client: std.http.Client = .{ .allocator = gpa, .io = io };
@@ -45,22 +57,36 @@ fn fetch(io: Io, gpa: std.mem.Allocator) !void {
     for (sources) |s| {
         var path_buf: [256]u8 = undefined;
         const path = try std.fmt.bufPrint(&path_buf, "data/{s}", .{s.file});
-        if (cwd.access(io, path, .{})) |_| {
-            std.debug.print("{s}: already exists\n", .{path});
-            continue;
-        } else |_| {}
-        std.debug.print("{s} ← {s}\n", .{ path, s.url });
+        if (!upstream) {
+            if (sha256File(io, path)) |sum| {
+                if (std.mem.eql(u8, &sum, s.sha256)) {
+                    std.debug.print("{s}: ok\n", .{path});
+                    continue;
+                }
+                std.debug.print("{s}: sha256 {s}, replacing\n", .{ path, &sum });
+            } else |_| {}
+        }
+        var url_buf: [256]u8 = undefined;
+        const url = if (upstream) s.url else try std.fmt.bufPrint(&url_buf, "https://github.com/cosmopool/postilla-content/releases/download/{s}/{s}", .{ archive, s.file });
+        std.debug.print("{s} ← {s}\n", .{ path, url });
         var tmp_buf: [256]u8 = undefined;
         const tmp = try std.fmt.bufPrint(&tmp_buf, "{s}.part", .{path});
         const file = try cwd.createFile(io, tmp, .{});
         var wbuf: [1 << 16]u8 = undefined;
         var fw = file.writer(io, &wbuf);
-        const res = try client.fetch(.{ .location = .{ .url = s.url }, .response_writer = &fw.interface });
+        const res = try client.fetch(.{ .location = .{ .url = url }, .response_writer = &fw.interface });
         try fw.interface.flush();
         file.close(io);
         if (res.status != .ok) {
-            std.debug.print("{s}: HTTP {d}\n", .{ s.url, @intFromEnum(res.status) });
+            std.debug.print("{s}: HTTP {d}\n", .{ url, @intFromEnum(res.status) });
             return error.FetchFailed;
+        }
+        if (!upstream) {
+            const sum = try sha256File(io, tmp);
+            if (!std.mem.eql(u8, &sum, s.sha256)) {
+                std.debug.print("{s}: sha256 {s}, expected {s}\n", .{ url, &sum, s.sha256 });
+                return error.FetchFailed;
+            }
         }
         try cwd.rename(tmp, cwd, path, io);
     }
